@@ -98,3 +98,17 @@ Each pad is ringed by path. Round 5 had flat brick ribbons painted on flat grass
   This replaces the ribbon meshes, which z-fought where paths met. `?oldpath` restores round 5.
 Iterations: a (wide, small dark cobbles) 2.6748 · b (narrow, pale large slabs) 2.6794 · c (warmer, deep 0.28) 2.6857 · d (mid width) 2.6779 · e (mid width, depth 0.2) **2.6751**.
 Kept e: score flat (+0.003 against round 5's 2.6721), and the paths clearly match the reference now.
+
+## Round 7: trace-to-shape (2026-12-19)
+
+Breakthrough over rounds 1–6: shapes now come from the reference's outlines instead of being invented.
+- `tools/seg/segment.py`: SAM 2.1 (hiera-large, transformers, MPS) point grid over 6 tiles + one global pass,
+  batches of 32 prompts (128 ran out of memory on 18 GB), dedupe at IoU 0.75 -> `reference/seg/masks.pkl` (not in git).
+- `tools/seg/build_scene.py`: classify by mean HSV (shaded crowns are blue-green H 64–80; rock and crystal are a
+  greenish grey S~58), pick biggest compact region per object, place by foot-on-top / cliff-curtain hit / fixed
+  cloud depth, drop crowns that would float off the island, sculpt, colour from the object's own pixels, trunks.
+- `tools/seg/sculpt.py`: outline -> coarse Delaunay -> front/back sheets pushed along pixel rays (round or ridged
+  profile). Reprojection error 0 px by construction.
+- `js/sculpted.js`: `?sculpt` swaps procedural trees / rocks / clouds / crystals for `traced/sculpt.json`;
+  `?sculpt&paint` shows the projected reference colours unlit.
+- Score 2.675 -> 2.169. Next: houses as fitted blockouts, the island body's left side, right boulders.

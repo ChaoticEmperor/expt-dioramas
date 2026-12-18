@@ -47,7 +47,8 @@ for k, m in enumerate(D['masks']):
     if a < 150: continue
     frac = {n: float(mk[sl][crop].mean()) for n, mk in
             (('sky', sky), ('grass', grass), ('tree', treeg), ('cliff', cliffc), ('light', light), ('grey', grey), ('roof', roof))}
-    regs.append({'k': k, 'bbox': (x0, y0, x0 + crop.shape[1] - 1, y0 + crop.shape[0] - 1), 'crop': crop, 'area': int(a), 'score': m['score'], 'frac': frac})
+    hsvm = hsv[sl][crop].mean(0)
+    regs.append({'hsv': hsvm, 'k': k, 'bbox': (x0, y0, x0 + crop.shape[1] - 1, y0 + crop.shape[0] - 1), 'crop': crop, 'area': int(a), 'score': m['score'], 'frac': frac})
 print('regions', len(regs))
 
 
@@ -67,23 +68,30 @@ def in_house(b):
 
 
 def classify(r):
+    """by the region's mean colour (probed: tools/seg/probe.py): clouds H~24 S~50 V>210, rock and crystal are a
+    greenish grey H~40 S~58, lit crowns H~40 S>120, shaded crowns turn blue-green H 64-80 S>160 V<90, sky H>75 V>150"""
     fr = r['frac']; x0, y0, x1, y1 = r['bbox']
-    if fr['sky'] > 0.25 or r['area'] > 250000: return None
-    if in_house(r['bbox']) and (fr['roof'] > 0.2 or fr['tree'] < 0.5): return None
-    if fr['light'] > 0.55:
-        if y1 < 560 or (y0 < 700 and (x1 < 560 or x0 > 2200)): return 'cloud'
+    if r['area'] > 250000: return None
+    h, s, v = r['hsv']
+    if h > 72 and v > 140: return None                                     # sky
+    if y0 > 860 and s < 95 and v > 120 and h < 60 and fr['cliff'] < 0.3: return 'crystal'   # pale, hanging under the cliff
+    rocky = s < 85 and 100 < v <= 215 and 26 <= h <= 55
+    if in_house(r['bbox']) and not rocky and not (s > 90 and h > 36): return None
+    if s < 80 and v > 195 and h < 34:
+        if y1 < 720: return 'cloud'
         if y0 > 860: return 'crystal'
         return None
-    if fr['grey'] > 0.6 and fr['tree'] < 0.2: return 'crystal' if y0 > 900 else 'rock'
-    if fr['tree'] > 0.6 and fr['cliff'] < 0.15:
-        # lawns: wide, low, lime -> not a tree
-        if fr['grass'] > 0.55 and (x1 - x0) > 1.6 * (y1 - y0): return None
+    if rocky and y0 > 860: return 'crystal'
+    if rocky and not in_house(r['bbox']) or (rocky and fr['roof'] < 0.05 and v < 200):
+        return 'rock'
+    if s > 90 and 30 <= h <= 88 and fr['cliff'] < 0.2:
+        if fr['grass'] > 0.5 and (x1 - x0) > 1.6 * (y1 - y0): return None    # lawns: wide, low, lime
         return 'foliage'
     return None
 
 
 for r in regs: r['cls'] = classify(r)
-LIM = {'foliage': (0.84, 220, 90000), 'rock': (0.80, 400, 200000), 'cloud': (0.70, 2000, 250000), 'crystal': (0.80, 300, 120000)}
+LIM = {'foliage': (0.84, 220, 90000), 'rock': (0.62, 400, 200000), 'cloud': (0.70, 2000, 250000), 'crystal': (0.80, 300, 120000)}
 taken = np.zeros((H, W), np.int32)
 objs = []
 for cls in ('cloud', 'rock', 'crystal', 'foliage'):
@@ -156,11 +164,22 @@ for o in objs:
             z = float(cam.depth(above_foot(g, cx, cy))[0])
         else:
             zc = curtain_hit(cx, cy)
-            if zc is None: continue
+            rad0 = wpx / 2 * 69 / cam.FY
+            if zc is None:                                  # ray misses the curtain (crowns overhanging the edge):
+                # the depth along the ray that comes closest (in plan) to the island; drop it if that is still off the island
+                d_ = cam.rays([cx], [cy])[0]
+                zs = np.linspace(50, 90, 161)
+                P_ = cam.C[None] + d_[None] * zs[:, None]
+                dist = np.array([-inside_top(p_[0], p_[2]) for p_ in P_])
+                j = int(np.argmin(dist))
+                if dist[j] > rad0 + 0.6: o['drop'] = 'off-island'; continue
+                zc = float(zs[j])
             rad = wpx / 2 * zc / cam.FY
             z = zc - rad * 0.9
             cls = 'foliage' if cls == 'foliage' else cls
     o['z'] = z
+    o['top'] = cls == 'foliage' and on_top if cls in ('foliage', 'rock') else False
+    if o['top']: o['foot'] = g
     placed.append(o)
 
 # ------------------------------------------------------------------ sculpt + colours
@@ -177,17 +196,57 @@ for o in placed:
         hull = np.zeros_like(mask, np.uint8)
         cv2.fillPoly(hull, [cv2.convexHull(np.vstack(cs))], 1)
         # keep the trunk-free crown hull but not where the hull would swallow sky
-        mask = hull.astype(bool) & ~(sky[y0:y1 + 1, x0:x1 + 1] & ~mask) if o['cls'] != 'foliage' else hull.astype(bool)
+        hb = hull.astype(bool) & ~(sky[y0:y1 + 1, x0:x1 + 1] & ~mask) if o['cls'] != 'foliage' else hull.astype(bool)
+        if hb.sum() < 1.3 * mask.sum(): mask = hb                        # only a small completion, never a wrap of a cluster
     s = sculpt(mask, x0, y0, o['z'], PROFILE[o['cls']], depth_scale=DEPTHS[o['cls']])
     if s is None: continue
     px = np.clip(s['px'], 0, [W - 1, H - 1])
-    ref = blur[px[:, 1].astype(int), px[:, 0].astype(int)]
+    own = o['crop'].astype(np.float32)
+    sub = rgb[y0:y1 + 1, x0:x1 + 1].astype(np.float32)
+    sg = max(1.5, min(6.0, max(own.shape) / 40))
+    num = cv2.GaussianBlur(sub * own[..., None], (0, 0), sg); den = cv2.GaussianBlur(own, (0, 0), sg)[..., None]
+    fill = num / np.maximum(den, 1e-4)
+    # beyond the blur reach (hull regions): nearest own colour by repeated dilation of the filled image
+    known = den[..., 0] > 0.05
+    for _ in range(40):
+        if known.all(): break
+        dil = cv2.dilate(fill * known[..., None], np.ones((5, 5), np.uint8)); kd = cv2.dilate(known.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        cnt = cv2.dilate(known.astype(np.float32), np.ones((5, 5), np.uint8))
+        fill = np.where(known[..., None], fill, dil); known = kd
+    lx = np.clip(px[:, 0] - x0, 0, fill.shape[1] - 1).astype(int); ly = np.clip(px[:, 1] - y0, 0, fill.shape[0] - 1).astype(int)
+    ref = fill[ly, lx]
     L = ref.mean(1, keepdims=True) + 1
     Lm = np.percentile(L, 70)
     alb = np.clip(ref * (Lm / L) ** 0.65, 0, 255)
     out.append({'cls': OUTCLS[o['cls']], 'kind': o['cls'], 'k': o['k'], 'z': round(o['z'], 2),
                 'pos': np.round(s['pos'], 3).ravel().tolist(), 'idx': s['idx'].ravel().astype(int).tolist(),
                 'ref': np.round(ref).astype(int).ravel().tolist(), 'alb': np.round(alb).astype(int).ravel().tolist()})
+# trunks for crowns standing on the top: a tapered 6-sided post from the foot up into the crown
+def trunk(foot, top, r):
+    n = 6; V = []; I = []
+    for j, (y, rr) in enumerate(((0.0, r), (top, r * 0.7))):
+        for i in range(n):
+            a = 2 * np.pi * i / n
+            V.append([foot[0] + rr * np.cos(a), foot[1] + y, foot[2] + rr * np.sin(a)])
+    for i in range(n):
+        a, b = i, (i + 1) % n
+        I += [[a, n + b, b], [a, n + a, n + b]]
+    return np.array(V), np.array(I)
+for o in placed:
+    if not o.get('top'): continue
+    x0, y0, x1, y1 = o['bbox']
+    ys, xs = np.where(o['crop'])
+    cxp, cyp = xs.mean() + x0, ys.mean() + y0
+    c3 = above_foot(o['foot'], cxp, cyp)
+    hgt = float(c3[1] - o['foot'][1])
+    if hgt < 0.3: continue
+    wpx = x1 - x0
+    r = max(0.06, min(0.16, wpx * o['z'] / cam.FY * 0.06))
+    V, I = trunk(o['foot'] - np.array([0, 0.25, 0]), hgt + 0.25, r)
+    col = [[96, 70, 48]] * len(V)
+    out.append({'cls': 'trunk', 'kind': 'trunk', 'k': o['k'], 'z': o['z'], 'pos': np.round(V, 3).ravel().tolist(),
+                'idx': I.ravel().tolist(), 'ref': np.array(col).ravel().tolist(), 'alb': np.array(col).ravel().tolist()})
+print('dropped', [o['k'] for o in objs if o.get('drop')])
 os.makedirs('traced', exist_ok=True)
 json.dump({'objects': out}, open('traced/sculpt.json', 'w'), separators=(',', ':'))
 print('sculpted', len(out), {c: sum(o['kind'] == c for o in out) for c in LIM}, 'bytes', os.path.getsize('traced/sculpt.json'))
@@ -204,3 +263,14 @@ for o in placed:
     cs, _ = cv2.findContours(o['crop'].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     cv2.drawContours(sub, cs, -1, (0, 0, 0), 2)
 cv2.imwrite(sys.argv[1] if len(sys.argv) > 1 else 'reference/seg/overlay.png', cv2.resize(ov, (1313, 736), interpolation=cv2.INTER_AREA))
+
+# ------------------------------------------------------------------ debug: PROBE="x,y x,y" prints the decision for regions under each pixel
+if os.environ.get('PROBE'):
+    for q in os.environ['PROBE'].split():
+        px, py = map(int, q.split(','))
+        print('==', px, py)
+        for r in regs:
+            x0, y0, x1, y1 = r['bbox']
+            if x0 <= px <= x1 and y0 <= py <= y1 and r['crop'][py - y0, px - x0]:
+                print('  k', r['k'], 'area', r['area'], 'hsv', np.round(r['hsv']), 'cls', r['cls'], 'sol', round(r.get('sol', -1), 2),
+                      'chosen', any(r is o for o in objs), 'placed', any(r is o for o in placed))
