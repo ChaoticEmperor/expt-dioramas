@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>expt-dioramas</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f3f4f6; --card: #fff; --ink: #1d2126; --muted: #69707a; --line: rgba(0,0,0,.08); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --card: #1f2226; --ink: #eceef1; --muted: #9aa1ab; --line: rgba(255,255,255,.08); } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+    header { max-width: 1180px; margin: 0 auto; padding: 48px 24px 8px; }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.01em; }
+    header p { margin: 0; color: var(--muted); font-size: 15px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    a.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,.14); outline: none; }
+    a.card:focus-visible { box-shadow: 0 0 0 3px #4c8dff; }
+    .thumb { aspect-ratio: 16 / 10; background: #e9ecef center / cover no-repeat; position: relative; }
+    .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.88); color: #333; }
+    .body { padding: 16px 18px 18px; }
+    .body h2 { margin: 0 0 6px; font-size: 18px; }
+    .body p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .open { margin-top: 12px; font-size: 13px; font-weight: 600; color: #2f6fe0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dioramas</h1>
+    <p>Procedural 3D scenes built in code (three.js WebGPU, no textures, no models). Pick one to open it full screen.</p>
+  </header>
+  <main>
+    <a class="card" href="sky-island/">
+      <div class="thumb" style="background-image:url(gallery/sky-island.jpg)"><span class="badge">Round 6</span></div>
+      <div class="body">
+        <h2>Sky Island</h2>
+        <p>A floating island with two cottages, stone paths, a flower garden, a faceted cliff and hanging crystals under low-poly clouds.</p>
+        <div class="open">Open diorama →</div>
+      </div>
+    </a>
+    <a class="card" href="granite-lake/">
+      <div class="thumb" style="background-image:url(gallery/granite-lake.jpg)"><span class="badge">Round 2</span></div>
+      <div class="body">
+        <h2>Granite Lake</h2>
+        <p>Two jointed granite tors, pines, a sandy saddle with scree and a clear turquoise lake on a white floor.</p>
+        <div class="open">Open diorama →</div>
+      </div>
+    </a>
+    <a class="card" href="red-rock-diorama/">
+      <div class="thumb" style="background-image:url(gallery/red-rock-diorama.jpg)"><span class="badge">Round 9</span></div>
+      <div class="body">
+        <h2>Red Rock River</h2>
+        <p>An isometric red-rock canyon with a river, a waterfall and interactive ripples, plus seeded new canyons.</p>
+        <div class="open">Open diorama →</div>
+      </div>
+    </a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,260 @@
+{
+ "referenceId": "sky-island-reference",
+ "regions": [
+  {
+   "componentId": "island",
+   "regionId": "grass",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1192,
+    "y": 594,
+    "width": 120,
+    "height": 50
+   },
+   "family": "fabric",
+   "subtype": "velvet",
+   "finish": "pile-sheen",
+   "materialSpecId": "grass"
+  },
+  {
+   "componentId": "cliff",
+   "regionId": "earth",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1996,
+    "y": 1000,
+    "width": 80,
+    "height": 80
+   },
+   "family": "stone",
+   "subtype": "natural",
+   "finish": "rough-or-polished",
+   "materialSpecId": "cliff"
+  },
+  {
+   "componentId": "crystal-0",
+   "regionId": "crystal",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 2244,
+    "y": 950,
+    "width": 55,
+    "height": 140
+   },
+   "family": "stone",
+   "subtype": "natural",
+   "finish": "rough-or-polished",
+   "materialSpecId": "crystal"
+  },
+  {
+   "componentId": "rock-spire",
+   "regionId": "rock",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1450,
+    "y": 45,
+    "width": 55,
+    "height": 60
+   },
+   "family": "stone",
+   "subtype": "natural",
+   "finish": "rough-or-polished",
+   "materialSpecId": "rock"
+  },
+  {
+   "componentId": "cottage-body",
+   "regionId": "wood",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1600,
+    "y": 714,
+    "width": 70,
+    "height": 60
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "wood"
+  },
+  {
+   "componentId": "cottage-roof",
+   "regionId": "roof",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1612,
+    "y": 510,
+    "width": 100,
+    "height": 60
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "matte",
+   "materialSpecId": "roof-red"
+  },
+  {
+   "componentId": "cabin-roof",
+   "regionId": "roof",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 887,
+    "y": 388,
+    "width": 90,
+    "height": 50
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "matte",
+   "materialSpecId": "roof-orange"
+  },
+  {
+   "componentId": "path-2",
+   "regionId": "paver",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1796,
+    "y": 626,
+    "width": 30,
+    "height": 14
+   },
+   "family": "stone",
+   "subtype": "natural",
+   "finish": "rough-or-polished",
+   "materialSpecId": "path"
+  },
+  {
+   "componentId": "tree-0-crown",
+   "regionId": "crown",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1255,
+    "y": 200,
+    "width": 55,
+    "height": 85
+   },
+   "family": "fabric",
+   "subtype": "velvet",
+   "finish": "pile-sheen",
+   "materialSpecId": "foliage"
+  },
+  {
+   "componentId": "cloud-1-0",
+   "regionId": "cloud",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1887,
+    "y": 153,
+    "width": 150,
+    "height": 100
+   },
+   "family": "fabric",
+   "subtype": "woven",
+   "finish": "matte",
+   "materialSpecId": "cloud"
+  },
+  {
+   "componentId": "pond",
+   "regionId": "water",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1346,
+    "y": 900,
+    "width": 45,
+    "height": 15
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "glossy",
+   "materialSpecId": "water"
+  },
+  {
+   "componentId": "annex-roof",
+   "regionId": "roof",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1795,
+    "y": 632,
+    "width": 60,
+    "height": 30
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "matte",
+   "materialSpecId": "roof-grey"
+  },
+  {
+   "componentId": "cabin-chimney",
+   "regionId": "brick",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 950,
+    "y": 326,
+    "width": 22,
+    "height": 28
+   },
+   "family": "stone",
+   "subtype": "natural",
+   "finish": "rough-or-polished",
+   "materialSpecId": "brick"
+  },
+  {
+   "componentId": "parasol-canopy",
+   "regionId": "canopy",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1173,
+    "y": 857,
+    "width": 45,
+    "height": 25
+   },
+   "family": "fabric",
+   "subtype": "woven",
+   "finish": "matte",
+   "materialSpecId": "cream"
+  },
+  {
+   "componentId": "gardenA-0",
+   "regionId": "flowers",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 918,
+    "y": 714,
+    "width": 55,
+    "height": 45
+   },
+   "family": "fabric",
+   "subtype": "velvet",
+   "finish": "pile-sheen",
+   "materialSpecId": "flowers"
+  },
+  {
+   "componentId": "tree-0-trunk",
+   "regionId": "bark",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1213,
+    "y": 505,
+    "width": 8,
+    "height": 40
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "bark"
+  },
+  {
+   "componentId": "tree-14-crown",
+   "regionId": "crown",
+   "sourceImage": "reference/reference.png",
+   "bbox": {
+    "x": 1755,
+    "y": 1112,
+    "width": 50,
+    "height": 45
+   },
+   "family": "fabric",
+   "subtype": "velvet",
+   "finish": "pile-sheen",
+   "materialSpecId": "foliage-cliff"
+  }
+ ]
+}

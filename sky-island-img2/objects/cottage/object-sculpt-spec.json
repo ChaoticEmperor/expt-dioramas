@@ -1,0 +1,7849 @@
+{
+ "targetName": "Sky Island Cottage",
+ "targetId": "sky-island-cottage",
+ "schemaVersion": "2.1",
+ "terminologyProfile": {
+  "domain": "real-time procedural Three.js asset",
+  "geometryTerms": [
+   "silhouette",
+   "topology",
+   "primitive",
+   "bevel",
+   "chamfer",
+   "taper",
+   "bend",
+   "boolean cut",
+   "edge loop",
+   "surface normal",
+   "displacement"
+  ],
+  "materialTerms": [
+   "albedo",
+   "baseColor",
+   "roughness",
+   "metalness",
+   "normal map",
+   "bump map",
+   "ambient occlusion",
+   "cavity dirt",
+   "edge wear",
+   "clearcoat"
+  ],
+  "lightingTerms": [
+   "key light",
+   "fill light",
+   "rim light",
+   "HDRI/environment reflection",
+   "contact shadow"
+  ],
+  "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+ },
+ "sourceImage": "reference/cottage-isolated.png",
+ "referenceCamera": {
+  "solved": false,
+  "fovDegrees": 22.0,
+  "aspect": 1.1081081081081081,
+  "orientation": {
+   "yaw": -36.0,
+   "pitch": -28.0,
+   "roll": 0.0
+  },
+  "positionHint": [
+   0,
+   0,
+   0
+  ],
+  "note": "scene camera direction; framed on the object (crop of the scene view)"
+ },
+ "suitability": "conditional",
+ "scores": {
+  "object_isolation": 0,
+  "silhouette_readability": 0,
+  "depth_inference": 0,
+  "primitive_decomposition": 0,
+  "material_procedurality": 0,
+  "occlusion_risk": 0,
+  "interaction_fit": 0
+ },
+ "preSpecAssessment": {
+  "objectClass": {
+   "primaryType": "timber-cottage-with-pavilion",
+   "primaryDomain": "object",
+   "formLanguage": [
+    "geometric"
+   ],
+   "structureKind": [
+    "assembly"
+   ],
+   "motionPotential": [
+    "static"
+   ],
+   "materialFamilies": [
+    "wood",
+    "painted-wood"
+   ],
+   "notes": "Observed in crop; see notes/image-analysis.md"
+  },
+  "complexity": {
+   "tier": "complex",
+   "scores": {
+    "silhouetteComplexity": 2,
+    "componentCount": 3,
+    "hierarchyDepth": 2,
+    "repetitionDensity": 2,
+    "materialLayerCount": 2,
+    "localDetailDensity": 2,
+    "occlusionRisk": 1,
+    "actionReadinessNeed": 0
+   },
+   "estimatedCounts": {
+    "macroComponents": 5,
+    "mesoComponents": 14,
+    "microFeatureGroups": 6,
+    "materialLayers": 8,
+    "repetitionSystems": 2
+   },
+   "reasoning": [
+    "L-shaped assembly of a gable house, lean-to and raised pavilion; plank/shingle repetition"
+   ]
+  },
+  "specDepthDecision": {
+   "requiredDepth": "complex",
+   "minimumComponentLevels": [
+    "macro",
+    "meso",
+    "micro"
+   ],
+   "needsRepetitionSystems": true,
+   "needsMaterialLocalOverrides": true,
+   "needsMultipleReviewViews": true,
+   "needsActionReadyHierarchy": true,
+   "rationale": "complex: 3 sub-assemblies with repeated boards"
+  },
+  "unknownsToResolveBeforeImplementation": [],
+  "detailInventory": {
+   "scanMethod": "component-zones",
+   "targetMinDetails": 10,
+   "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+   "details": [
+    {
+     "id": "red-roof-seams",
+     "kind": "groove",
+     "description": "vertical plank seams on red roof",
+     "component": "main-roof-front",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.1,
+      "y0": 0.0,
+      "x1": 0.6,
+      "y1": 0.5
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ],
+     "mapsTo": {
+      "ref": "main-roof-front",
+      "field": "material.localOverrides"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "gable-window",
+     "kind": "hole",
+     "description": "small dark window in orange gable end",
+     "component": "gable-window",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.52,
+      "y0": 0.35,
+      "x1": 0.58,
+      "y1": 0.47
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "gable-window",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "roof-hatch",
+     "kind": "ridge",
+     "description": "cream hatch box on red roof",
+     "component": "roof-hatch",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.23,
+      "y0": 0.27,
+      "x1": 0.3,
+      "y1": 0.34
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "roof-hatch",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "lean-to-shingles",
+     "kind": "groove",
+     "description": "light wood shingle rows on lean-to roof",
+     "component": "leanto-roof",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.03,
+      "y0": 0.38,
+      "x1": 0.5,
+      "y1": 0.76
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ],
+     "mapsTo": {
+      "ref": "leanto-roof",
+      "field": "material.localOverrides"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "wall-boards",
+     "kind": "groove",
+     "description": "horizontal boards on main walls",
+     "component": "main-body",
+     "confidence": 0.75,
+     "region": {
+      "x0": 0.42,
+      "y0": 0.62,
+      "x1": 0.56,
+      "y1": 0.9
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ],
+     "mapsTo": {
+      "ref": "main-body",
+      "field": "material.localOverrides"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "leanto-vertical-boards",
+     "kind": "groove",
+     "description": "vertical dark boards on lean-to wall",
+     "component": "leanto-body",
+     "confidence": 0.7,
+     "region": {
+      "x0": 0.14,
+      "y0": 0.68,
+      "x1": 0.42,
+      "y1": 0.86
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ],
+     "mapsTo": {
+      "ref": "leanto-body",
+      "field": "material.localOverrides"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "annex-hipped-roof",
+     "kind": "ridge",
+     "description": "pale four-sided hipped roof",
+     "component": "annex-roof",
+     "confidence": 0.9,
+     "region": {
+      "x0": 0.55,
+      "y0": 0.33,
+      "x1": 0.96,
+      "y1": 0.65
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "annex-roof",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "annex-fascia",
+     "kind": "ridge",
+     "description": "brown fascia band under annex roof",
+     "component": "annex-fascia",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.53,
+      "y0": 0.53,
+      "x1": 0.96,
+      "y1": 0.7
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "annex-fascia",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "annex-finials",
+     "kind": "ridge",
+     "description": "two chimney-like finials on annex roof",
+     "component": "finial-0",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.7,
+      "y0": 0.3,
+      "x1": 0.84,
+      "y1": 0.44
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "finial-0",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "annex-posts",
+     "kind": "ridge",
+     "description": "corner posts of the pavilion",
+     "component": "annex-post-0",
+     "confidence": 0.75,
+     "region": {
+      "x0": 0.55,
+      "y0": 0.62,
+      "x1": 0.95,
+      "y1": 0.92
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "annex-post-0",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "annex-deck-stilts",
+     "kind": "ridge",
+     "description": "raised deck on stilts",
+     "component": "annex-deck",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.55,
+      "y0": 0.75,
+      "x1": 0.95,
+      "y1": 1.0
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "annex-deck",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    },
+    {
+     "id": "crate-window",
+     "kind": "ridge",
+     "description": "crate-like square window on annex",
+     "component": "crate-window",
+     "confidence": 0.7,
+     "region": {
+      "x0": 0.67,
+      "y0": 0.73,
+      "x1": 0.75,
+      "y1": 0.83
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ],
+     "mapsTo": {
+      "ref": "crate-window",
+      "field": "component.localFeatures"
+     },
+     "realization": "unreported"
+    }
+   ]
+  },
+  "anatomy": {
+   "applies": false,
+   "styleHeads": 0.0,
+   "proportions": {
+    "headUnit": 0.0,
+    "torso": 0.0,
+    "legs": 0.0,
+    "shoulderWidth": 0.0,
+    "hipWidth": 0.0
+   },
+   "pose": {
+    "type": "unassessed",
+    "jointAngles": {}
+   },
+   "faceLandmarks": {
+    "eyeLine": 0.0,
+    "eyeSpacing": 0.0,
+    "noseBase": 0.0,
+    "mouthLine": 0.0,
+    "hairline": 0.0
+   },
+   "features": [],
+   "confidence": 0.0,
+   "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+  },
+  "sourceImage": "reference/cottage-isolated.png",
+  "resolvedUnknowns": [
+   "back walls inferred plain",
+   "annex interior dark/plain",
+   "main body sits on ground (no stilts)"
+  ]
+ },
+ "qualityContract": {
+  "qualityBar": "complex",
+  "definitionOfDone": [
+   "crop silhouette IoU >= 0.85 (skill Tier 1)",
+   "close-up side by side beats round-2 cottage",
+   "4 identity groups present"
+  ],
+  "minimumSpecDepth": {
+   "macroComponents": 3,
+   "mesoComponents": 8,
+   "microFeatureGroups": 5,
+   "materialLayers": 3,
+   "repetitionSystems": 1,
+   "reviewViewpoints": 4
+  },
+  "featureGroups": [
+   {
+    "id": "main-roof",
+    "name": "Steep red gable roof",
+    "required": true,
+    "qualityCriteria": [
+     "pitch ~55 deg",
+     "overhang at gable"
+    ],
+    "evidenceRefs": [
+     "detail:red-roof-seams"
+    ],
+    "failureModes": [
+     "shallow roof"
+    ]
+   },
+   {
+    "id": "leanto",
+    "name": "Low shingle lean-to",
+    "required": true,
+    "qualityCriteria": [
+     "pitch ~25 deg, sweeps below main eave"
+    ],
+    "evidenceRefs": [
+     "detail:lean-to-shingles"
+    ],
+    "failureModes": [
+     "missing lean-to"
+    ]
+   },
+   {
+    "id": "annex",
+    "name": "Raised pavilion",
+    "required": true,
+    "qualityCriteria": [
+     "hipped pale roof",
+     "deck on stilts",
+     "posts"
+    ],
+    "evidenceRefs": [
+     "detail:annex-hipped-roof"
+    ],
+    "failureModes": [
+     "annex on ground"
+    ]
+   },
+   {
+    "id": "gable",
+    "name": "Window gable end",
+    "required": true,
+    "qualityCriteria": [
+     "orange infill + dark window"
+    ],
+    "evidenceRefs": [
+     "detail:gable-window"
+    ],
+    "failureModes": [
+     "red gable end"
+    ]
+   }
+  ],
+  "visualDeltaChecks": [
+   "silhouette IoU",
+   "comparison sheet",
+   "close-up orbit"
+  ],
+  "antiShallowSpecRules": [
+   "roof is slabs + infill, not one red prism",
+   "annex raised on a deck"
+  ],
+  "mustNotDo": [
+   "no image-to-3D or text-to-3D generation",
+   "no projected photo textures"
+  ]
+ },
+ "qualityTargets": {
+  "targetFidelity": 0.7,
+  "mustMatch": [
+   "macro silhouette and proportions",
+   "primary material albedo/roughness response",
+   "reference-derived PBR material response at or above 0.7 confidence when source pixels are usable",
+   "most recognizable local features"
+  ],
+  "niceToHave": [
+   "micro scratches, stains, chips, and dirt masks",
+   "secondary lighting match"
+  ],
+  "fpsTarget": 60,
+  "reviewViewpoints": [
+   "front",
+   "three-quarter",
+   "side",
+   "thickness-axis",
+   "long-axis"
+  ]
+ },
+ "selfCorrectLoop": {
+  "enabled": true,
+  "visualAcceptance": {
+   "reviewer": "ai-vision",
+   "threshold": 0.7,
+   "comparisonArtifactRequired": true,
+   "layerScoresRequired": true,
+   "codePixelDiffIsAcceptanceAuthority": false,
+   "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+   "requiredLayerScores": [
+    "silhouetteProportion",
+    "componentStructure",
+    "formDetail",
+    "materialSurface",
+    "lightingCamera"
+   ],
+   "featureReviewPolicy": {
+    "enabled": true,
+    "reviewUnit": "semantic-subsystem",
+    "maxCriticalFeaturesPerPass": 5,
+    "maxImportantFeaturesPerPass": 3,
+    "criticalDefaultThreshold": 0.8,
+    "importantAverageThreshold": 0.65,
+    "adaptiveEscalation": true,
+    "singleImagePairOnly": true,
+    "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+   }
+  },
+  "reviewAfterPasses": [
+   "blockout",
+   "structural-pass",
+   "form-refinement",
+   "material-pass",
+   "surface-pass",
+   "lighting-pass",
+   "interaction-pass",
+   "optimization-pass"
+  ],
+  "allowedActions": [
+   "continue",
+   "refine-spec",
+   "refine-code",
+   "request-input",
+   "stop"
+  ],
+  "specRefineTriggers": [
+   "missing component",
+   "wrong primitive family",
+   "wrong proportions",
+   "material layer under-specified",
+   "local feature not traceable to viewEvidence",
+   "reference ambiguity discovered during implementation"
+  ],
+  "codeRefineTriggers": [
+   "spec is adequate but generated geometry/material does not match",
+   "browser render differs from reference",
+   "performance budget exceeded",
+   "lighting hides geometry or material response"
+  ],
+  "stopCriteria": [
+   "target fidelity reached or user accepts current approximation",
+   "remaining gaps require new reference images or manual art"
+  ],
+  "screenshotPolicy": {
+   "requiredForPasses": [
+    "blockout",
+    "structural-pass",
+    "form-refinement",
+    "material-pass",
+    "surface-pass",
+    "lighting-pass",
+    "interaction-pass"
+   ],
+   "preferredCapture": "in-app-browser-screenshot",
+   "fallbackCapture": "user-supplied-screenshot-path",
+   "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+   "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+   "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+  }
+ },
+ "featureReviewTargets": [
+  {
+   "id": "house-silhouette",
+   "name": "L-shaped house + pavilion silhouette",
+   "tier": "critical",
+   "passIds": [
+    "blockout",
+    "structural-pass"
+   ],
+   "minimumScore": 0.8,
+   "mustPass": true,
+   "componentRefs": [
+    "main-body",
+    "annex-deck"
+   ],
+   "evidenceRefs": [
+    "full-object"
+   ]
+  },
+  {
+   "id": "steep-red-gable",
+   "name": "Steep red gable roof",
+   "tier": "critical",
+   "passIds": [
+    "blockout",
+    "form-refinement"
+   ],
+   "minimumScore": 0.75,
+   "mustPass": true,
+   "componentRefs": [
+    "main-roof-front",
+    "gable-infill"
+   ],
+   "evidenceRefs": [
+    "detail:red-roof-seams"
+   ]
+  },
+  {
+   "id": "shingle-leanto",
+   "name": "Low shingle lean-to",
+   "tier": "critical",
+   "passIds": [
+    "structural-pass",
+    "form-refinement"
+   ],
+   "minimumScore": 0.75,
+   "mustPass": true,
+   "componentRefs": [
+    "leanto-roof"
+   ],
+   "evidenceRefs": [
+    "detail:lean-to-shingles"
+   ]
+  },
+  {
+   "id": "raised-pavilion",
+   "name": "Raised hipped pavilion",
+   "tier": "critical",
+   "passIds": [
+    "blockout",
+    "structural-pass"
+   ],
+   "minimumScore": 0.75,
+   "mustPass": true,
+   "componentRefs": [
+    "annex-roof",
+    "annex-deck"
+   ],
+   "evidenceRefs": [
+    "detail:annex-hipped-roof"
+   ]
+  },
+  {
+   "id": "palette",
+   "name": "Roof/wall/annex palette",
+   "tier": "critical",
+   "passIds": [
+    "material-pass",
+    "surface-pass"
+   ],
+   "minimumScore": 0.75,
+   "mustPass": true,
+   "componentRefs": [
+    "main-roof-front",
+    "annex-roof"
+   ],
+   "evidenceRefs": [
+    "detail:red-roof-seams"
+   ]
+  },
+  {
+   "id": "small-details",
+   "name": "Window, hatch, finials, crate",
+   "tier": "important",
+   "passIds": [
+    "form-refinement"
+   ],
+   "minimumScore": 0.75,
+   "mustPass": false,
+   "componentRefs": [
+    "gable-window",
+    "roof-hatch",
+    "finial-0"
+   ],
+   "evidenceRefs": [
+    "detail:annex-finials"
+   ]
+  }
+ ],
+ "sculptPipeline": {
+  "passGateMode": "locked-sequential",
+  "passOrder": [
+   "blockout",
+   "structural-pass",
+   "form-refinement",
+   "material-pass",
+   "surface-pass",
+   "lighting-pass",
+   "interaction-pass",
+   "optimization-pass"
+  ],
+  "currentPass": "blockout",
+  "completedPasses": [],
+  "lastCompletedPass": "",
+  "blockedReason": "blockout requires a browser screenshot and self-correction review before structural-pass unlocks",
+  "nextRequiredEvidence": [
+   "blockout browser render screenshot from your agent's browser/screenshot tool",
+   "side-by-side reference/render comparison sheet",
+   "AI vision score >= 0.7 with layer scores and mismatch critique",
+   "critical semantic feature scores from the same image pair meeting their individual thresholds",
+   "reviewHistory entry for blockout with action=continue"
+  ]
+ },
+ "lookDevTargets": {
+  "qualityPriority": "reference-fidelity",
+  "materialPass": {
+   "albedoPaletteRequired": true,
+   "roughnessVariationRequired": true,
+   "normalOrBumpRequired": true,
+   "localOverridesRequired": true,
+   "minimumTextureResolution": 1024,
+   "preferredTextureResolution": 2048,
+   "independentMapChannels": [
+    "albedo",
+    "roughness",
+    "height",
+    "normal",
+    "ambient-occlusion"
+   ],
+   "requiredSurfaceFrequencyBands": [
+    "macro",
+    "meso",
+    "micro"
+   ],
+   "geometryReliefRequiredWhenSilhouetteAffected": true,
+   "referencePbrExtraction": {
+    "requiredWhenSourceImagePresent": true,
+    "targetThreshold": 0.7,
+    "stopOnLowConfidence": true,
+    "script": "forge/stage1_intake/extract_pbr_evidence.py",
+    "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+   },
+   "mustAvoid": [
+    "single flat albedo per material",
+    "uniform roughness",
+    "albedo texture reused as roughness/height/normal/AO",
+    "single-frequency random noise",
+    "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+    "local color/detail described only in prose without material masks",
+    "claiming exact PBR recovery when confidence is below the target threshold"
+   ]
+  },
+  "lightingPass": {
+   "requiredTerms": [
+    "key light",
+    "fill light",
+    "rim or environment light",
+    "exposure",
+    "tone mapping",
+    "background",
+    "contact shadow"
+   ],
+   "mustAvoid": [
+    "ambient-only lighting",
+    "flat value range",
+    "missing contact shadow",
+    "reference lighting copied without separating material readability"
+   ]
+  },
+  "screenshotReview": [
+   "Compare albedo palette and local color zones.",
+   "Compare roughness/normal/bump response under light.",
+   "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+   "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+   "Capture a neutral-light render to verify material readability without reference lighting.",
+   "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+   "Capture a reference-matched render from the same camera framing as the source."
+  ]
+ },
+ "actionReadiness": {
+  "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+  "defaultRigType": "action-ready-static-rig",
+  "rootMotionNode": "root",
+  "requiredComponentFields": [
+   "id",
+   "parent",
+   "transform",
+   "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+   "actionProfile.animationRole",
+   "actionProfile.pivot",
+   "actionProfile.collider",
+   "actionProfile.destruction"
+  ],
+  "transformChannels": [
+   "translate",
+   "rotate",
+   "scale",
+   "bend",
+   "twist",
+   "detach",
+   "visibility",
+   "material-state"
+  ],
+  "authoringRules": [
+   "Do not collapse independently movable parts into one mesh.",
+   "Put transforms on component pivot groups, not only on raw meshes.",
+   "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+   "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+   "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+  ],
+  "destructionPolicy": {
+   "defaultBreakable": false,
+   "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+   "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+  }
+ },
+ "assumptions": [],
+ "coordinateFrame": {
+  "front": "lean-to side (+Z) before yaw",
+  "up": "+Y",
+  "scaleReference": "island scene units"
+ },
+ "silhouette": {
+  "boundingShape": "L-shaped house with tall gable and raised pavilion",
+  "aspectRatios": [
+   1.1081081081081081
+  ],
+  "symmetry": "asymmetric",
+  "dominantCurves": [],
+  "negativeSpaces": [
+   "under the annex deck"
+  ],
+  "landmarks": [
+   "ridge",
+   "annex apex finial",
+   "lean-to eave"
+  ]
+ },
+ "viewEvidence": [
+  {
+   "id": "full-object",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 1.0,
+    "height": 1.0,
+    "units": "normalized"
+   },
+   "observations": [],
+   "confidence": 0.5
+  },
+  {
+   "id": "detail:red-roof-seams",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.1,
+    "y": 0.0,
+    "width": 0.5,
+    "height": 0.5,
+    "units": "normalized"
+   },
+   "observations": [
+    "vertical plank seams on red roof"
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "detail:gable-window",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.52,
+    "y": 0.35,
+    "width": 0.05999999999999994,
+    "height": 0.12,
+    "units": "normalized"
+   },
+   "observations": [
+    "small dark window in orange gable end"
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "detail:roof-hatch",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.23,
+    "y": 0.27,
+    "width": 0.06999999999999998,
+    "height": 0.07,
+    "units": "normalized"
+   },
+   "observations": [
+    "cream hatch box on red roof"
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "detail:lean-to-shingles",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.03,
+    "y": 0.38,
+    "width": 0.47,
+    "height": 0.38,
+    "units": "normalized"
+   },
+   "observations": [
+    "light wood shingle rows on lean-to roof"
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "detail:wall-boards",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.42,
+    "y": 0.62,
+    "width": 0.14000000000000007,
+    "height": 0.28,
+    "units": "normalized"
+   },
+   "observations": [
+    "horizontal boards on main walls"
+   ],
+   "confidence": 0.75
+  },
+  {
+   "id": "detail:leanto-vertical-boards",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.14,
+    "y": 0.68,
+    "width": 0.27999999999999997,
+    "height": 0.17999999999999994,
+    "units": "normalized"
+   },
+   "observations": [
+    "vertical dark boards on lean-to wall"
+   ],
+   "confidence": 0.7
+  },
+  {
+   "id": "detail:annex-hipped-roof",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.55,
+    "y": 0.33,
+    "width": 0.4099999999999999,
+    "height": 0.32,
+    "units": "normalized"
+   },
+   "observations": [
+    "pale four-sided hipped roof"
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "detail:annex-fascia",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.53,
+    "y": 0.53,
+    "width": 0.42999999999999994,
+    "height": 0.16999999999999993,
+    "units": "normalized"
+   },
+   "observations": [
+    "brown fascia band under annex roof"
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "detail:annex-finials",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.7,
+    "y": 0.3,
+    "width": 0.14,
+    "height": 0.14,
+    "units": "normalized"
+   },
+   "observations": [
+    "two chimney-like finials on annex roof"
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "detail:annex-posts",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.55,
+    "y": 0.62,
+    "width": 0.3999999999999999,
+    "height": 0.30000000000000004,
+    "units": "normalized"
+   },
+   "observations": [
+    "corner posts of the pavilion"
+   ],
+   "confidence": 0.75
+  },
+  {
+   "id": "detail:annex-deck-stilts",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.55,
+    "y": 0.75,
+    "width": 0.3999999999999999,
+    "height": 0.25,
+    "units": "normalized"
+   },
+   "observations": [
+    "raised deck on stilts"
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "detail:crate-window",
+   "view": "primary",
+   "imageRegion": {
+    "x": 0.67,
+    "y": 0.73,
+    "width": 0.07999999999999996,
+    "height": 0.09999999999999998,
+    "units": "normalized"
+   },
+   "observations": [
+    "crate-like square window on annex"
+   ],
+   "confidence": 0.7
+  }
+ ],
+ "componentTree": [
+  {
+   "id": "main-body",
+   "name": "Main house walls",
+   "level": "macro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": null,
+   "attachment": null,
+   "dimensions": {
+    "width": 4.5,
+    "height": 1.6,
+    "depth": 2.625,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0,
+     0.8,
+     0
+    ],
+    "rotation": [
+     0,
+     -1.9,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "root",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "main-body",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "wall-wood",
+   "materialLayers": [
+    "wall-wood"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [
+    {
+     "id": "wall-boards",
+     "kind": "groove",
+     "description": "horizontal boards every ~0.25",
+     "evidenceRef": "detail:wall-boards"
+    }
+   ],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:wall-boards"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "wall-wood"
+   },
+   "materialRegions": [
+    {
+     "regionId": "boards",
+     "materialId": "wall-wood",
+     "profileId": "wood.unfinished",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+      "bbox": {
+       "x": 187,
+       "y": 267,
+       "width": 30,
+       "height": 45
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0089
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(150, 110, 75, 1.0)",
+    "secondaryAlbedo": "rgba(79, 49, 42, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:wall-boards"
+   }
+  },
+  {
+   "id": "gable-infill",
+   "name": "Gable infill (orange)",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "extrude",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "Asymmetric plate: triangle profile extruded along the ridge (core.construction.plate).",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry",
+    "profile2D": {
+     "points": [
+      [
+       -1.3125,
+       0
+      ],
+      [
+       1.3125,
+       0
+      ],
+      [
+       0,
+       3.1
+      ]
+     ],
+     "depth": 4.5
+    }
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     -2.25,
+     0.8,
+     0
+    ],
+    "localEnd": [
+     -2.25,
+     0.8,
+     0
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -2.25,
+     0.8,
+     0
+    ],
+    "rotation": [
+     0,
+     1.5707963267948966,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "gable-infill",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "gable",
+   "materialLayers": [
+    "gable"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:gable-window"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "gable"
+   },
+   "materialRegions": [
+    {
+     "regionId": "gable",
+     "materialId": "gable",
+     "profileId": "wood.unfinished",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+      "bbox": {
+       "x": 196,
+       "y": 112,
+       "width": 16,
+       "height": 20
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0021
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(180, 95, 55, 1.0)",
+    "secondaryAlbedo": "rgba(204, 96, 64, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:gable-window"
+   }
+  },
+  {
+   "id": "main-roof-front",
+   "name": "Red roof slab front",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     0,
+     2.2688486735052362,
+     0.7244793922659284
+    ],
+    "localEnd": [
+     0,
+     2.2688486735052362,
+     0.7244793922659284
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 5.2,
+    "height": 0.16,
+    "depth": 3.7164010827588565,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0,
+     2.2688486735052362,
+     0.7244793922659284
+    ],
+    "rotation": [
+     1.1702926157093811,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "main-roof-front",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "red-roof",
+   "materialLayers": [
+    "red-roof"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [
+    {
+     "id": "roof-plank-seams",
+     "kind": "groove",
+     "description": "vertical seams every ~0.3",
+     "evidenceRef": "detail:red-roof-seams"
+    }
+   ],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:red-roof-seams"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "red-roof"
+   },
+   "materialRegions": [
+    {
+     "regionId": "red",
+     "materialId": "red-roof",
+     "profileId": "plastic.matte",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+      "bbox": {
+       "x": 133,
+       "y": 50,
+       "width": 40,
+       "height": 45
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0119
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(200, 95, 60, 1.0)",
+    "secondaryAlbedo": "rgba(166, 74, 48, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:red-roof-seams"
+   }
+  },
+  {
+   "id": "main-roof-back",
+   "name": "Red roof slab back",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     0,
+     2.2688486735052362,
+     -0.7244793922659284
+    ],
+    "localEnd": [
+     0,
+     2.2688486735052362,
+     -0.7244793922659284
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 5.2,
+    "height": 0.16,
+    "depth": 3.7164010827588565,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0,
+     2.2688486735052362,
+     -0.7244793922659284
+    ],
+    "rotation": [
+     -1.1702926157093811,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "main-roof-back",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "red-roof",
+   "materialLayers": [
+    "red-roof"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [
+    {
+     "id": "roof-plank-seams-back",
+     "kind": "groove",
+     "description": "vertical seams every ~0.3",
+     "evidenceRef": "detail:red-roof-seams"
+    }
+   ],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:red-roof-seams"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(200, 95, 60, 1.0)",
+    "secondaryAlbedo": "rgba(166, 74, 48, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:red-roof-seams"
+   }
+  },
+  {
+   "id": "roof-hatch",
+   "name": "Roof hatch",
+   "level": "micro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     -0.6749999999999999,
+     2.3950000000000005,
+     0.5775
+    ],
+    "localEnd": [
+     -0.6749999999999999,
+     2.3950000000000005,
+     0.5775
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.45,
+    "height": 0.3,
+    "depth": 0.35,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -0.6749999999999999,
+     2.3950000000000005,
+     0.5775
+    ],
+    "rotation": [
+     1.1702926157093811,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "roof-hatch",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "shingle",
+   "materialLayers": [
+    "shingle"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:roof-hatch"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(205, 170, 130, 1.0)",
+    "secondaryAlbedo": "rgba(176, 127, 88, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:roof-hatch"
+   }
+  },
+  {
+   "id": "gable-window",
+   "name": "Gable window",
+   "level": "micro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     2.27,
+     1.73,
+     0.2625
+    ],
+    "localEnd": [
+     2.27,
+     1.73,
+     0.2625
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.06,
+    "height": 0.55,
+    "depth": 0.35,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     2.27,
+     1.73,
+     0.2625
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "gable-window",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "window-dark",
+   "materialLayers": [
+    "window-dark"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:gable-window"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "window-dark"
+   },
+   "materialRegions": [
+    {
+     "regionId": "window",
+     "materialId": "window-dark",
+     "profileId": "plastic.matte",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+      "bbox": {
+       "x": 222,
+       "y": 138,
+       "width": 8,
+       "height": 28
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0015
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(46, 34, 25, 1.0)",
+    "secondaryAlbedo": "rgba(73, 27, 20, 1.0)",
+    "materialClass": "unknown",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:gable-window"
+   }
+  },
+  {
+   "id": "leanto-body",
+   "name": "Lean-to walls",
+   "level": "macro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     -0.36,
+     -0.20000000000000007,
+     1.9125
+    ],
+    "localEnd": [
+     -0.36,
+     -0.20000000000000007,
+     1.9125
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 3.78,
+    "height": 1.2,
+    "depth": 1.2,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -0.36,
+     -0.20000000000000007,
+     1.9125
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "leanto-body",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "wall-dark",
+   "materialLayers": [
+    "wall-dark"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [
+    {
+     "id": "vertical-boards",
+     "kind": "groove",
+     "description": "vertical boards every ~0.3",
+     "evidenceRef": "detail:leanto-vertical-boards"
+    }
+   ],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:leanto-vertical-boards"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "wall-dark"
+   },
+   "materialRegions": [
+    {
+     "regionId": "dark-boards",
+     "materialId": "wall-dark",
+     "profileId": "wood.unfinished",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+      "bbox": {
+       "x": 70,
+       "y": 262,
+       "width": 35,
+       "height": 30
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0069
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(95, 70, 50, 1.0)",
+    "secondaryAlbedo": "rgba(62, 47, 46, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:leanto-vertical-boards"
+   }
+  },
+  {
+   "id": "leanto-roof",
+   "name": "Lean-to shingle roof",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     -0.36,
+     0.6217376207875072,
+     2.0690247584249852
+    ],
+    "localEnd": [
+     -0.36,
+     0.6217376207875072,
+     2.0690247584249852
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 4.279999999999999,
+    "height": 0.14,
+    "depth": 1.6916407864998737,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -0.36,
+     0.6217376207875072,
+     2.0690247584249852
+    ],
+    "rotation": [
+     0.4636476090008062,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "leanto-roof",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "shingle",
+   "materialLayers": [
+    "shingle"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [
+    {
+     "id": "shingle-rows",
+     "kind": "groove",
+     "description": "overlapping rows every ~0.35",
+     "evidenceRef": "detail:lean-to-shingles"
+    }
+   ],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:lean-to-shingles"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "shingle"
+   },
+   "materialRegions": [
+    {
+     "regionId": "shingle",
+     "materialId": "shingle",
+     "profileId": "wood.unfinished",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+      "bbox": {
+       "x": 50,
+       "y": 187,
+       "width": 60,
+       "height": 45
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0178
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(205, 170, 130, 1.0)",
+    "secondaryAlbedo": "rgba(176, 127, 88, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:lean-to-shingles"
+   }
+  },
+  {
+   "id": "annex-deck",
+   "name": "Annex deck",
+   "level": "macro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "main-body",
+   "attachment": {
+    "parentSocket": "main-body",
+    "contactType": "embed",
+    "localStart": [
+     3.25,
+     -0.25,
+     -0.03749999999999992
+    ],
+    "localEnd": [
+     3.25,
+     -0.25,
+     -0.03749999999999992
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 2.5999999999999996,
+    "height": 0.18,
+    "depth": 2.5999999999999996,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     3.25,
+     -0.25,
+     -0.03749999999999992
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-deck",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "shingle",
+   "materialLayers": [
+    "shingle"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [
+    {
+     "id": "deck-planks",
+     "kind": "groove",
+     "description": "planks along X",
+     "evidenceRef": "detail:annex-deck-stilts"
+    }
+   ],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-deck-stilts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(205, 170, 130, 1.0)",
+    "secondaryAlbedo": "rgba(176, 127, 88, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-deck-stilts"
+   }
+  },
+  {
+   "id": "annex-stilt-0",
+   "name": "Annex stilt 0",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "cylinder",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "cylinder from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     -0.9659999999999999,
+     -0.275,
+     -0.9659999999999999
+    ],
+    "localEnd": [
+     -0.9659999999999999,
+     -0.275,
+     -0.9659999999999999
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.16,
+    "height": 0.55,
+    "depth": 0.16,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -0.9659999999999999,
+     -0.275,
+     -0.9659999999999999
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-stilt-0",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-deck-stilts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-deck-stilts"
+   }
+  },
+  {
+   "id": "annex-post-0",
+   "name": "Annex post 0",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     -1.035,
+     0.55,
+     -1.035
+    ],
+    "localEnd": [
+     -1.035,
+     0.55,
+     -1.035
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.14,
+    "height": 1.1,
+    "depth": 0.14,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -1.035,
+     0.55,
+     -1.035
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-post-0",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-posts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-posts"
+   }
+  },
+  {
+   "id": "annex-stilt-1",
+   "name": "Annex stilt 1",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "cylinder",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "cylinder from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     0.9659999999999999,
+     -0.275,
+     -0.9659999999999999
+    ],
+    "localEnd": [
+     0.9659999999999999,
+     -0.275,
+     -0.9659999999999999
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.16,
+    "height": 0.55,
+    "depth": 0.16,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0.9659999999999999,
+     -0.275,
+     -0.9659999999999999
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-stilt-1",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-deck-stilts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-deck-stilts"
+   }
+  },
+  {
+   "id": "annex-post-1",
+   "name": "Annex post 1",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     1.035,
+     0.55,
+     -1.035
+    ],
+    "localEnd": [
+     1.035,
+     0.55,
+     -1.035
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.14,
+    "height": 1.1,
+    "depth": 0.14,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     1.035,
+     0.55,
+     -1.035
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-post-1",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-posts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-posts"
+   }
+  },
+  {
+   "id": "annex-stilt-2",
+   "name": "Annex stilt 2",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "cylinder",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "cylinder from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     -0.9659999999999999,
+     -0.275,
+     0.9659999999999999
+    ],
+    "localEnd": [
+     -0.9659999999999999,
+     -0.275,
+     0.9659999999999999
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.16,
+    "height": 0.55,
+    "depth": 0.16,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -0.9659999999999999,
+     -0.275,
+     0.9659999999999999
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-stilt-2",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-deck-stilts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-deck-stilts"
+   }
+  },
+  {
+   "id": "annex-post-2",
+   "name": "Annex post 2",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     -1.035,
+     0.55,
+     1.035
+    ],
+    "localEnd": [
+     -1.035,
+     0.55,
+     1.035
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.14,
+    "height": 1.1,
+    "depth": 0.14,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -1.035,
+     0.55,
+     1.035
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-post-2",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-posts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-posts"
+   }
+  },
+  {
+   "id": "annex-stilt-3",
+   "name": "Annex stilt 3",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "cylinder",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "cylinder from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     0.9659999999999999,
+     -0.275,
+     0.9659999999999999
+    ],
+    "localEnd": [
+     0.9659999999999999,
+     -0.275,
+     0.9659999999999999
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.16,
+    "height": 0.55,
+    "depth": 0.16,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0.9659999999999999,
+     -0.275,
+     0.9659999999999999
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-stilt-3",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-deck-stilts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-deck-stilts"
+   }
+  },
+  {
+   "id": "annex-post-3",
+   "name": "Annex post 3",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     1.035,
+     0.55,
+     1.035
+    ],
+    "localEnd": [
+     1.035,
+     0.55,
+     1.035
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.14,
+    "height": 1.1,
+    "depth": 0.14,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     1.035,
+     0.55,
+     1.035
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-post-3",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-posts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-posts"
+   }
+  },
+  {
+   "id": "annex-walls",
+   "name": "Annex back walls",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     -0.22999999999999998,
+     0.462,
+     -0.22999999999999998
+    ],
+    "localEnd": [
+     -0.22999999999999998,
+     0.462,
+     -0.22999999999999998
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 1.7249999999999999,
+    "height": 0.924,
+    "depth": 1.7249999999999999,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     -0.22999999999999998,
+     0.462,
+     -0.22999999999999998
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-walls",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "wall-wood",
+   "materialLayers": [
+    "wall-wood"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-posts"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(150, 110, 75, 1.0)",
+    "secondaryAlbedo": "rgba(79, 49, 42, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-posts"
+   }
+  },
+  {
+   "id": "crate-window",
+   "name": "Crate window",
+   "level": "micro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-walls",
+   "attachment": {
+    "parentSocket": "annex-walls",
+    "contactType": "embed",
+    "localStart": [
+     0.45999999999999996,
+     0.0,
+     0.8739999999999999
+    ],
+    "localEnd": [
+     0.45999999999999996,
+     0.0,
+     0.8739999999999999
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.55,
+    "height": 0.55,
+    "depth": 0.12,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0.45999999999999996,
+     0.0,
+     0.8739999999999999
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "crate-window",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "shingle",
+   "materialLayers": [
+    "shingle"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:crate-window"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(205, 170, 130, 1.0)",
+    "secondaryAlbedo": "rgba(176, 127, 88, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:crate-window"
+   }
+  },
+  {
+   "id": "annex-fascia",
+   "name": "Annex fascia band",
+   "level": "meso",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     0,
+     1.25,
+     0
+    ],
+    "localEnd": [
+     0,
+     1.25,
+     0
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 2.75,
+    "height": 0.3,
+    "depth": 2.75,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0,
+     1.25,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-fascia",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-fascia"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "fascia"
+   },
+   "materialRegions": [
+    {
+     "regionId": "fascia",
+     "materialId": "fascia",
+     "profileId": "wood.unfinished",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+      "bbox": {
+       "x": 300,
+       "y": 236,
+       "width": 40,
+       "height": 10
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0026
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-fascia"
+   }
+  },
+  {
+   "id": "annex-roof",
+   "name": "Annex hipped roof",
+   "level": "macro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "lathe",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "Hipped roof = square pyramid: lathe with 4 segments, rotated 45 deg.",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry",
+    "latheProfile": {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.5,
+       0.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "segments": 4
+    }
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     0,
+     1.4000000000000001,
+     0
+    ],
+    "localEnd": [
+     0,
+     1.4000000000000001,
+     0
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 4.242640687119286,
+    "height": 1.2,
+    "depth": 4.242640687119286,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0,
+     1.4000000000000001,
+     0
+    ],
+    "rotation": [
+     0,
+     0.7853981633974483,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "annex-roof",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "annex-roof",
+   "materialLayers": [
+    "annex-roof"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-hipped-roof"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "uvContract": {
+    "status": "unwrapped",
+    "strategy": "generated procedural coordinates",
+    "materialId": "annex-roof"
+   },
+   "materialRegions": [
+    {
+     "regionId": "pale",
+     "materialId": "annex-roof",
+     "profileId": "plastic.matte",
+     "crop": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+      "bbox": {
+       "x": 240,
+       "y": 190,
+       "width": 55,
+       "height": 30
+      },
+      "sourceWidth": 410,
+      "sourceHeight": 370,
+      "loaderWarnings": [],
+      "coverage": 0.0109
+     }
+    }
+   ],
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(225, 222, 215, 1.0)",
+    "secondaryAlbedo": "rgba(176, 157, 127, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-hipped-roof"
+   }
+  },
+  {
+   "id": "finial-0",
+   "name": "Finial 0",
+   "level": "micro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     0,
+     2.8000000000000003,
+     0
+    ],
+    "localEnd": [
+     0,
+     2.8000000000000003,
+     0
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.2,
+    "height": 0.5,
+    "depth": 0.2,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0,
+     2.8000000000000003,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "finial-0",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-finials"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-finials"
+   }
+  },
+  {
+   "id": "finial-1",
+   "name": "Finial 1",
+   "level": "micro",
+   "role": "body",
+   "importance": 0.7,
+   "confidence": 0.7,
+   "primitive": "box",
+   "topologyClass": "assembled-solid",
+   "topologyRationale": "box from the observed form",
+   "geometryDescriptor": {
+    "topologyIntent": "low-poly blockout with bevel-ready edges",
+    "edgeTreatment": {
+     "type": "none",
+     "bevelRadius": 0.0,
+     "segments": 1
+    },
+    "deformationStack": [],
+    "uvStrategy": "generated procedural coordinates",
+    "normalStrategy": "vertex normals from generated geometry"
+   },
+   "parent": "annex-deck",
+   "attachment": {
+    "parentSocket": "annex-deck",
+    "contactType": "embed",
+    "localStart": [
+     0.575,
+     2.2600000000000002,
+     0.575
+    ],
+    "localEnd": [
+     0.575,
+     2.2600000000000002,
+     0.575
+    ],
+    "embedDepth": 0.03,
+    "gapTolerance": 0.03
+   },
+   "dimensions": {
+    "width": 0.2,
+    "height": 0.5,
+    "depth": 0.2,
+    "units": "world",
+    "confidence": 0.7
+   },
+   "transform": {
+    "position": [
+     0.575,
+     2.2600000000000002,
+     0.575
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "actionProfile": {
+    "animationRole": "static-part",
+    "pivot": {
+     "mode": "center",
+     "localPosition": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "confidence": 0.5
+    },
+    "transformChannels": {
+     "translate": true,
+     "rotate": true,
+     "scale": true,
+     "bend": false,
+     "twist": false,
+     "detach": false,
+     "visibility": true,
+     "materialState": true
+    },
+    "sockets": [],
+    "collider": {
+     "type": "box",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "isTrigger": false,
+     "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+    },
+    "constraints": [],
+    "destruction": {
+     "breakable": false,
+     "fractureGroup": "finial-1",
+     "seamRefs": [],
+     "detachableFragments": [],
+     "breakImpulse": 0.0,
+     "debrisMaterial": "base"
+    }
+   },
+   "material": "fascia",
+   "materialLayers": [
+    "fascia"
+   ],
+   "deformations": [],
+   "joints": [],
+   "seams": [],
+   "localFeatures": [],
+   "surfaceDetail": {
+    "macroRoughness": 0.0,
+    "microRoughness": 0.0,
+    "bumpAmplitude": 0.0,
+    "normalPattern": "",
+    "displacementPattern": "",
+    "occlusionPattern": "",
+    "edgeWearPattern": "",
+    "notes": ""
+   },
+   "evidenceRefs": [
+    "detail:annex-finials"
+   ],
+   "details": [],
+   "fidelityTier": "blockout",
+   "colorMaterialRecipe": {
+    "dominantAlbedo": "rgba(170, 100, 60, 1.0)",
+    "secondaryAlbedo": "rgba(106, 52, 38, 1.0)",
+    "materialClass": "wood",
+    "materialClassConfidence": 0.75,
+    "evidenceRef": "detail:annex-finials"
+   }
+  }
+ ],
+ "materials": [
+  {
+   "id": "red-roof",
+   "name": "Red plank roof",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#C85F3C",
+   "color": "#C85F3C",
+   "albedo": {
+    "dominant": "#C85F3C",
+    "secondary": [
+     "#AA4B32",
+     "#D8704A"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#C85F3C",
+     "#AA4B32",
+     "#D8704A"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.68,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [
+    {
+     "id": "roof-plank-seams",
+     "kind": "groove",
+     "region": "vertical seams every ~0.3",
+     "evidenceRef": "detail:red-roof-seams"
+    }
+   ],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "plastic.matte",
+   "materialFamily": "plastic",
+   "materialSubtype": "generic-polymer",
+   "materialFinish": "matte",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "plastic.matte",
+    "method": "family-subtype-finish",
+    "confidence": 0.751,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "adobe.pbr-guide-1",
+     "google.filament-pbr",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap"
+    ],
+    "optionalMaps": [
+     "normalMap",
+     "aoMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "ior": {
+    "base": 1.5,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.751,
+    "estimatedFidelity": 0.751,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_albedo.png",
+      "url": "red-roof_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_roughness.png",
+      "url": "red-roof_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_height.png",
+      "url": "red-roof_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_normal.png",
+      "url": "red-roof_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_ao.png",
+      "url": "red-roof_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 40,
+     "sourceHeight": 45,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 45
+     },
+     "mask": {
+      "backgroundColor": "#AB4C34",
+      "backgroundNoise": 27.074,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 1.0
+     },
+     "mapStats": {
+      "valueRange": 0.1114,
+      "heightP90Gradient": 0.08899,
+      "roughnessBase": 0.73,
+      "roughnessVariation": 0.156,
+      "normalStrength": 0.261,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#B85537",
+      "#A64A30",
+      "#AF5033",
+      "#BE5A3B",
+      "#9C4128"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+     "low value range weakens height/roughness inference"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#9D442D",
+     "#A74A30",
+     "#B14F32",
+     "#B85537",
+     "#BE573A"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "vertical",
+    "stats": {
+     "meanLum": 105.6,
+     "meanSaturation": 0.708,
+     "gradientStrength": 0.088,
+     "mottle": 0.011,
+     "streakRatio": 1.49,
+     "hueSpread": 0.0,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "main-roof-front",
+    "regionId": "red",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+     "bbox": {
+      "x": 133,
+      "y": 50,
+      "width": 40,
+      "height": 45
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0119
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "main-roof-front",
+     "regionId": "red",
+     "materialId": null,
+     "family": "plastic",
+     "subtype": "generic-polymer",
+     "finish": "matte",
+     "aliases": [],
+     "confidence": 0.751,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "gable",
+   "name": "Orange gable boards",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#B45F37",
+   "color": "#B45F37",
+   "albedo": {
+    "dominant": "#B45F37",
+    "secondary": [
+     "#8F4A2B"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#B45F37",
+     "#8F4A2B"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.72,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "wood.unfinished",
+   "materialFamily": "wood",
+   "materialSubtype": "generic",
+   "materialFinish": "unfinished",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "wood.unfinished",
+    "method": "family-subtype-finish",
+    "confidence": 0.778,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "three.texture",
+     "adobe.pbr-guide-1",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap",
+     "normalMap"
+    ],
+    "optionalMaps": [
+     "aoMap",
+     "anisotropyMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "anisotropy": {
+    "base": 0.12,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.778,
+    "estimatedFidelity": 0.778,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_albedo.png",
+      "url": "gable_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_roughness.png",
+      "url": "gable_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_height.png",
+      "url": "gable_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_normal.png",
+      "url": "gable_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_ao.png",
+      "url": "gable_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 16,
+     "sourceHeight": 20,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 20
+     },
+     "mask": {
+      "backgroundColor": "#CA5F3E",
+      "backgroundNoise": 53.245,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 1.0
+     },
+     "mapStats": {
+      "valueRange": 0.2753,
+      "heightP90Gradient": 0.03269,
+      "roughnessBase": 0.692,
+      "roughnessVariation": 0.06,
+      "normalStrength": 0.195,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#C75B3B",
+      "#CC6040",
+      "#D36746",
+      "#B2492C",
+      "#F5915B"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#C4593A",
+     "#C95D3E",
+     "#C75C3C",
+     "#CD6340",
+     "#E17B4D"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "horizontal",
+    "stats": {
+     "meanLum": 126.2,
+     "meanSaturation": 0.69,
+     "gradientStrength": 0.121,
+     "mottle": 0.007,
+     "streakRatio": 1.3,
+     "hueSpread": 0.001,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "gable-infill",
+    "regionId": "gable",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+     "bbox": {
+      "x": 196,
+      "y": 112,
+      "width": 16,
+      "height": 20
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0021
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "gable-infill",
+     "regionId": "gable",
+     "materialId": null,
+     "family": "wood",
+     "subtype": "generic",
+     "finish": "unfinished",
+     "aliases": [],
+     "confidence": 0.778,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "wall-wood",
+   "name": "Wall boards",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#966E4B",
+   "color": "#966E4B",
+   "albedo": {
+    "dominant": "#966E4B",
+    "secondary": [
+     "#7A5A3C",
+     "#A9805A"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#966E4B",
+     "#7A5A3C",
+     "#A9805A"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.72,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.4,
+    "note": "dark under eaves and annex deck"
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "wood.unfinished",
+   "materialFamily": "wood",
+   "materialSubtype": "generic",
+   "materialFinish": "unfinished",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "wood.unfinished",
+    "method": "family-subtype-finish",
+    "confidence": 0.751,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "three.texture",
+     "adobe.pbr-guide-1",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap",
+     "normalMap"
+    ],
+    "optionalMaps": [
+     "aoMap",
+     "anisotropyMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "anisotropy": {
+    "base": 0.12,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.751,
+    "estimatedFidelity": 0.751,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_albedo.png",
+      "url": "wall-wood_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_roughness.png",
+      "url": "wall-wood_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_height.png",
+      "url": "wall-wood_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_normal.png",
+      "url": "wall-wood_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_ao.png",
+      "url": "wall-wood_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 30,
+     "sourceHeight": 45,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 45
+     },
+     "mask": {
+      "backgroundColor": "#4D2F29",
+      "backgroundNoise": 11.576,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 1.0
+     },
+     "mapStats": {
+      "valueRange": 0.1131,
+      "heightP90Gradient": 0.08997,
+      "roughnessBase": 0.737,
+      "roughnessVariation": 0.159,
+      "normalStrength": 0.262,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#58382E",
+      "#4F312A",
+      "#603E32",
+      "#6A4736",
+      "#452924"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+     "low value range weakens height/roughness inference"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#472B27",
+     "#53332B",
+     "#5D3D31",
+     "#5B3B2F",
+     "#5C3C30"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "vertical",
+    "stats": {
+     "meanLum": 65.1,
+     "meanSaturation": 0.476,
+     "gradientStrength": 0.083,
+     "mottle": 0.006,
+     "streakRatio": 0.41,
+     "hueSpread": 0.003,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "main-body",
+    "regionId": "boards",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+     "bbox": {
+      "x": 187,
+      "y": 267,
+      "width": 30,
+      "height": 45
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0089
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "directional surface frequency",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "main-body",
+     "regionId": "boards",
+     "materialId": null,
+     "family": "wood",
+     "subtype": "generic",
+     "finish": "unfinished",
+     "aliases": [],
+     "confidence": 0.751,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "wall-dark",
+   "name": "Dark lean-to boards",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#5F4632",
+   "color": "#5F4632",
+   "albedo": {
+    "dominant": "#5F4632",
+    "secondary": [
+     "#4A3627"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#5F4632",
+     "#4A3627"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.72,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "wood.unfinished",
+   "materialFamily": "wood",
+   "materialSubtype": "generic",
+   "materialFinish": "unfinished",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "wood.unfinished",
+    "method": "family-subtype-finish",
+    "confidence": 0.828,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "three.texture",
+     "adobe.pbr-guide-1",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap",
+     "normalMap"
+    ],
+    "optionalMaps": [
+     "aoMap",
+     "anisotropyMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "anisotropy": {
+    "base": 0.12,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.828,
+    "estimatedFidelity": 0.828,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_albedo.png",
+      "url": "wall-dark_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_roughness.png",
+      "url": "wall-dark_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_height.png",
+      "url": "wall-dark_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_normal.png",
+      "url": "wall-dark_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_ao.png",
+      "url": "wall-dark_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 35,
+     "sourceHeight": 30,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 30
+     },
+     "mask": {
+      "backgroundColor": "#443332",
+      "backgroundNoise": 62.458,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 0.9971
+     },
+     "mapStats": {
+      "valueRange": 0.4761,
+      "heightP90Gradient": 0.02208,
+      "roughnessBase": 0.688,
+      "roughnessVariation": 0.05,
+      "normalStrength": 0.182,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#423432",
+      "#3E2F2E",
+      "#4A3834",
+      "#2C1F22",
+      "#C9986D"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#82624B",
+     "#443330",
+     "#403130",
+     "#3E2F2F",
+     "#3B2E2E"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "vertical",
+    "stats": {
+     "meanLum": 60.7,
+     "meanSaturation": 0.274,
+     "gradientStrength": 0.217,
+     "mottle": 0.011,
+     "streakRatio": 1.81,
+     "hueSpread": 0.024,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "leanto-body",
+    "regionId": "dark-boards",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+     "bbox": {
+      "x": 70,
+      "y": 262,
+      "width": 35,
+      "height": 30
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0069
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "strong image-space gradient; verify it is material pattern, not lighting",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "leanto-body",
+     "regionId": "dark-boards",
+     "materialId": null,
+     "family": "wood",
+     "subtype": "generic",
+     "finish": "unfinished",
+     "aliases": [],
+     "confidence": 0.828,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "shingle",
+   "name": "Light shingles / deck",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#CDAA82",
+   "color": "#CDAA82",
+   "albedo": {
+    "dominant": "#CDAA82",
+    "secondary": [
+     "#B8946C",
+     "#DDBE98"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#CDAA82",
+     "#B8946C",
+     "#DDBE98"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.72,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [
+    {
+     "id": "shingle-rows",
+     "kind": "groove",
+     "region": "horizontal rows",
+     "evidenceRef": "detail:lean-to-shingles"
+    }
+   ],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "wood.unfinished",
+   "materialFamily": "wood",
+   "materialSubtype": "generic",
+   "materialFinish": "unfinished",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "wood.unfinished",
+    "method": "family-subtype-finish",
+    "confidence": 0.783,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "three.texture",
+     "adobe.pbr-guide-1",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap",
+     "normalMap"
+    ],
+    "optionalMaps": [
+     "aoMap",
+     "anisotropyMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "anisotropy": {
+    "base": 0.12,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.783,
+    "estimatedFidelity": 0.783,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_albedo.png",
+      "url": "shingle_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_roughness.png",
+      "url": "shingle_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_height.png",
+      "url": "shingle_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_normal.png",
+      "url": "shingle_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_ao.png",
+      "url": "shingle_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 60,
+     "sourceHeight": 45,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 45
+     },
+     "mask": {
+      "backgroundColor": "#A67954",
+      "backgroundNoise": 52.745,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 1.0
+     },
+     "mapStats": {
+      "valueRange": 0.2965,
+      "heightP90Gradient": 0.13394,
+      "roughnessBase": 0.734,
+      "roughnessVariation": 0.183,
+      "normalStrength": 0.313,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#9F7250",
+      "#B07F58",
+      "#8A6044",
+      "#BF8D63",
+      "#623B22"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#896145",
+     "#966A4A",
+     "#A17350",
+     "#AA7A55",
+     "#B7845A"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "vertical",
+    "stats": {
+     "meanLum": 124.6,
+     "meanSaturation": 0.507,
+     "gradientStrength": 0.148,
+     "mottle": 0.044,
+     "streakRatio": 1.67,
+     "hueSpread": 0.001,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "leanto-roof",
+    "regionId": "shingle",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+     "bbox": {
+      "x": 50,
+      "y": 187,
+      "width": 60,
+      "height": 45
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0178
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "visible meso/micro variation",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "leanto-roof",
+     "regionId": "shingle",
+     "materialId": null,
+     "family": "wood",
+     "subtype": "generic",
+     "finish": "unfinished",
+     "aliases": [],
+     "confidence": 0.783,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "annex-roof",
+   "name": "Pale annex roof",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#E1DED7",
+   "color": "#E1DED7",
+   "albedo": {
+    "dominant": "#E1DED7",
+    "secondary": [
+     "#CDCDC8"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#E1DED7",
+     "#CDCDC8"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.68,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "plastic.matte",
+   "materialFamily": "plastic",
+   "materialSubtype": "generic-polymer",
+   "materialFinish": "matte",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "plastic.matte",
+    "method": "family-subtype-finish",
+    "confidence": 0.757,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "adobe.pbr-guide-1",
+     "google.filament-pbr",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap"
+    ],
+    "optionalMaps": [
+     "normalMap",
+     "aoMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "ior": {
+    "base": 1.5,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.757,
+    "estimatedFidelity": 0.757,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_albedo.png",
+      "url": "annex-roof_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_roughness.png",
+      "url": "annex-roof_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_height.png",
+      "url": "annex-roof_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_normal.png",
+      "url": "annex-roof_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_ao.png",
+      "url": "annex-roof_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 55,
+     "sourceHeight": 30,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 55,
+      "height": 30
+     },
+     "mask": {
+      "backgroundColor": "#B2A483",
+      "backgroundNoise": 33.272,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 1.0
+     },
+     "mapStats": {
+      "valueRange": 0.4537,
+      "heightP90Gradient": 0.0113,
+      "roughnessBase": 0.685,
+      "roughnessVariation": 0.05,
+      "normalStrength": 0.169,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#B4A384",
+      "#B09D7F",
+      "#B9A889",
+      "#6C3528",
+      "#A99274"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#876350",
+     "#9A7C62",
+     "#AF997B",
+     "#B5A486",
+     "#B6A688"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "horizontal",
+    "stats": {
+     "meanLum": 149.1,
+     "meanSaturation": 0.321,
+     "gradientStrength": 0.236,
+     "mottle": 0.006,
+     "streakRatio": 1.18,
+     "hueSpread": 0.023,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "annex-roof",
+    "regionId": "pale",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+     "bbox": {
+      "x": 240,
+      "y": 190,
+      "width": 55,
+      "height": 30
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0109
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "strong image-space gradient; verify it is material pattern, not lighting",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "annex-roof",
+     "regionId": "pale",
+     "materialId": null,
+     "family": "plastic",
+     "subtype": "generic-polymer",
+     "finish": "matte",
+     "aliases": [],
+     "confidence": 0.757,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "fascia",
+   "name": "Brown fascia / posts",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#AA643C",
+   "color": "#AA643C",
+   "albedo": {
+    "dominant": "#AA643C",
+    "secondary": [
+     "#8C5030"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#AA643C",
+     "#8C5030"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.72,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "wood.unfinished",
+   "materialFamily": "wood",
+   "materialSubtype": "generic",
+   "materialFinish": "unfinished",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "wood.unfinished",
+    "method": "family-subtype-finish",
+    "confidence": 0.829,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "three.texture",
+     "adobe.pbr-guide-1",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap",
+     "normalMap"
+    ],
+    "optionalMaps": [
+     "aoMap",
+     "anisotropyMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "anisotropy": {
+    "base": 0.12,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.829,
+    "estimatedFidelity": 0.829,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_albedo.png",
+      "url": "fascia_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_roughness.png",
+      "url": "fascia_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_height.png",
+      "url": "fascia_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_normal.png",
+      "url": "fascia_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_ao.png",
+      "url": "fascia_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 40,
+     "sourceHeight": 10,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 10
+     },
+     "mask": {
+      "backgroundColor": "#BE693C",
+      "backgroundNoise": 111.79,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 0.9375
+     },
+     "mapStats": {
+      "valueRange": 0.6824,
+      "heightP90Gradient": 0.03819,
+      "roughnessBase": 0.698,
+      "roughnessVariation": 0.065,
+      "normalStrength": 0.201,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#F9DAAE",
+      "#6A3426",
+      "#A45F40",
+      "#EA9D5D",
+      "#B89A7C"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#6E382A",
+     "#955D46",
+     "#B1886A",
+     "#F4CB99",
+     "#E4985B"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "horizontal",
+    "stats": {
+     "meanLum": 152.3,
+     "meanSaturation": 0.481,
+     "gradientStrength": 0.606,
+     "mottle": 0.026,
+     "streakRatio": 3.35,
+     "hueSpread": 0.013,
+     "specularFraction": 0.075
+    }
+   },
+   "materialEvidence": {
+    "componentId": "annex-fascia",
+    "regionId": "fascia",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+     "bbox": {
+      "x": 300,
+      "y": 236,
+      "width": 40,
+      "height": 10
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0026
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "directional surface frequency",
+     "strong image-space gradient; verify it is material pattern, not lighting",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "annex-fascia",
+     "regionId": "fascia",
+     "materialId": null,
+     "family": "wood",
+     "subtype": "generic",
+     "finish": "unfinished",
+     "aliases": [],
+     "confidence": 0.829,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  },
+  {
+   "id": "window-dark",
+   "name": "Window opening",
+   "type": "standard",
+   "shaderModel": "MeshStandardMaterial / PBR approximation",
+   "baseColor": "#2E2219",
+   "color": "#2E2219",
+   "albedo": {
+    "dominant": "#2E2219",
+    "secondary": [
+     "#1E1610"
+    ],
+    "samplingNotes": "sampled from the cottage crop"
+   },
+   "colorVariation": {
+    "palette": [
+     "#2E2219",
+     "#1E1610"
+    ],
+    "pattern": "mottled",
+    "amplitude": 0.15,
+    "heightCorrelation": 0.3
+   },
+   "textureResolution": 1024,
+   "textureProjection": {
+    "mode": "uv",
+    "repeat": [
+     2.0,
+     2.0
+    ],
+    "anisotropy": 8,
+    "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+   },
+   "surfaceFrequencyBands": [
+    {
+     "id": "macro",
+     "frequency": 2.0,
+     "amplitude": 0.42,
+     "role": "broad color and height breakup"
+    },
+    {
+     "id": "meso",
+     "frequency": 12.0,
+     "amplitude": 0.22,
+     "role": "ridges, pores, grain, dents, or equivalent visible relief"
+    },
+    {
+     "id": "micro",
+     "frequency": 56.0,
+     "amplitude": 0.08,
+     "role": "highlight breakup visible under grazing light"
+    }
+   ],
+   "roughness": {
+    "base": 0.68,
+    "map": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_roughness.png",
+    "variation": 0.08
+   },
+   "metalness": {
+    "base": 0.0,
+    "variation": 0.0
+   },
+   "normal": {
+    "pattern": "derived-from-independent-height-field",
+    "strength": 0.35,
+    "scale": 24.0,
+    "space": "tangent"
+   },
+   "bump": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0
+   },
+   "displacement": {
+    "pattern": "none",
+    "amplitude": 0.0,
+    "scale": 1.0,
+    "silhouetteAffects": false
+   },
+   "ambientOcclusion": {
+    "cavityStrength": 0.25,
+    "contactShadowBias": 0.35,
+    "notes": "Darken creases, seams, intersections, and recessed local features."
+   },
+   "wear": {
+    "edgeWear": 0.0,
+    "scratches": [],
+    "chips": []
+   },
+   "dirt": {
+    "amount": 0.0,
+    "cavityBias": 0.0,
+    "color": "#2F2A22"
+   },
+   "localOverrides": [],
+   "shaderNotes": [
+    "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+    "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+    "Use normal/bump/displacement only when they map to observed surface relief.",
+    "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+   ],
+   "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes.",
+   "flatShading": true,
+   "referenceMaterialId": "plastic.matte",
+   "materialFamily": "plastic",
+   "materialSubtype": "generic-polymer",
+   "materialFinish": "matte",
+   "materialReference": {
+    "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+    "profileId": "plastic.matte",
+    "method": "family-subtype-finish",
+    "confidence": 0.762,
+    "sourceRefs": [
+     "three.mesh-standard",
+     "adobe.pbr-guide-1",
+     "google.filament-pbr",
+     "mit.material-recognition"
+    ],
+    "requiredMaps": [
+     "map",
+     "roughnessMap"
+    ],
+    "optionalMaps": [
+     "normalMap",
+     "aoMap"
+    ],
+    "validationViews": [
+     "albedo-unlit",
+     "neutral-studio",
+     "grazing"
+    ]
+   },
+   "ior": {
+    "base": 1.5,
+    "variation": 0.0
+   },
+   "referencePbr": {
+    "version": "1.0",
+    "sourceImage": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+    "extractor": "stage1_intake/extract_pbr_evidence.py",
+    "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+    "usable": true,
+    "verdict": "pass",
+    "confidence": 0.762,
+    "estimatedFidelity": 0.762,
+    "targetThreshold": 0.7,
+    "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+    "maps": {
+     "albedo": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_albedo.png",
+      "url": "window-dark_albedo.png",
+      "channel": "albedo",
+      "source": "reference-pixel-extraction"
+     },
+     "roughness": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_roughness.png",
+      "url": "window-dark_roughness.png",
+      "channel": "roughness",
+      "source": "reference-pixel-extraction"
+     },
+     "height": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_height.png",
+      "url": "window-dark_height.png",
+      "channel": "height",
+      "source": "reference-pixel-extraction"
+     },
+     "normal": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_normal.png",
+      "url": "window-dark_normal.png",
+      "channel": "normal",
+      "source": "reference-pixel-extraction"
+     },
+     "ao": {
+      "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_ao.png",
+      "url": "window-dark_ao.png",
+      "channel": "ao",
+      "source": "reference-pixel-extraction"
+     }
+    },
+    "diagnostics": {
+     "sourceWidth": 8,
+     "sourceHeight": 28,
+     "mapSize": 512,
+     "cropBBoxPixels": {
+      "x": 0,
+      "y": 0,
+      "width": 8,
+      "height": 28
+     },
+     "mask": {
+      "backgroundColor": "#451F1A",
+      "backgroundNoise": 10.863,
+      "transparentPixelFraction": 0.0,
+      "foregroundCoverage": 1.0
+     },
+     "mapStats": {
+      "valueRange": 0.2121,
+      "heightP90Gradient": 0.08028,
+      "roughnessBase": 0.7,
+      "roughnessVariation": 0.105,
+      "normalStrength": 0.25,
+      "blurRadius": 10
+     },
+     "palette": [
+      "#431F1C",
+      "#491B14",
+      "#411107",
+      "#783B26",
+      "#BB765B"
+     ]
+    },
+    "warnings": [
+     "image is not clearly isolated from background; using most pixels as material evidence",
+     "object/background separation is weak",
+     "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+     "low value range weakens height/roughness inference"
+    ]
+   },
+   "textureAnalysis": {
+    "finishClass": "painted-metal",
+    "recipe": {
+     "metalness": 0.0,
+     "roughness": 0.5,
+     "clearcoat": 1.0,
+     "clearcoatRoughness": 0.05,
+     "transmission": 0.0,
+     "ior": 1.5,
+     "envMapIntensity": 1.0,
+     "anisotropy": 0.0,
+     "procedural": "flat-clearcoat"
+    },
+    "palette": [
+     "#4C1D14",
+     "#4A190E",
+     "#401C19",
+     "#4A1D15",
+     "#451B15"
+    ],
+    "paletteHueRisk": [],
+    "gradientAxis": "vertical",
+    "stats": {
+     "meanLum": 45.4,
+     "meanSaturation": 0.653,
+     "gradientStrength": 0.165,
+     "mottle": 0.003,
+     "streakRatio": 0.17,
+     "hueSpread": 0.003,
+     "specularFraction": 0.0
+    }
+   },
+   "materialEvidence": {
+    "componentId": "gable-window",
+    "regionId": "window",
+    "crop": {
+     "path": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+     "bbox": {
+      "x": 222,
+      "y": 138,
+      "width": 8,
+      "height": 28
+     },
+     "sourceWidth": 410,
+     "sourceHeight": 370,
+     "loaderWarnings": [],
+     "coverage": 0.0015
+    },
+    "observations": [
+     "chromatic base-colour response",
+     "directional surface frequency",
+     "single-image PBR inference requires controlled render validation"
+    ],
+    "hypothesis": {
+     "componentId": "gable-window",
+     "regionId": "window",
+     "materialId": null,
+     "family": "plastic",
+     "subtype": "generic-polymer",
+     "finish": "matte",
+     "aliases": [],
+     "confidence": 0.762,
+     "source": "vision"
+    },
+    "alternatives": []
+   }
+  }
+ ],
+ "repetitionSystems": [
+  {
+   "id": "annex-stilts",
+   "level": "micro",
+   "parent": "annex-deck",
+   "count": 4,
+   "primitive": "cylinder",
+   "elementComponentIds": [
+    "annex-stilt-0",
+    "annex-stilt-1",
+    "annex-stilt-2",
+    "annex-stilt-3"
+   ],
+   "placement": {
+    "mode": "corners"
+   }
+  },
+  {
+   "id": "annex-posts",
+   "level": "micro",
+   "parent": "annex-deck",
+   "count": 4,
+   "primitive": "box",
+   "elementComponentIds": [
+    "annex-post-0",
+    "annex-post-1",
+    "annex-post-2",
+    "annex-post-3"
+   ],
+   "placement": {
+    "mode": "corners"
+   }
+  }
+ ],
+ "buildPasses": [
+  {
+   "id": "blockout",
+   "goal": "Match macro silhouette and proportions.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Silhouette reads correctly without materials.",
+    "Quality contract has named all required macro feature groups before code generation.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "structural-pass",
+   "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+    "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+    "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "form-refinement",
+   "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+    "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "material-pass",
+   "goal": "Match material color, roughness, bump, and local variation.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+    "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+    "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+    "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+    "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+    "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+    "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+    "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "surface-pass",
+   "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+    "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "lighting-pass",
+   "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+    "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+    "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+    "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "interaction-pass",
+   "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Macro and movable meso components have stable pivot nodes.",
+    "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+    "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+   ]
+  },
+  {
+   "id": "optimization-pass",
+   "goal": "Protect runtime performance after visual fidelity is accepted.",
+   "componentRefs": [
+    "root"
+   ],
+   "acceptance": [
+    "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+    "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+   ]
+  }
+ ],
+ "visualEvidence": [],
+ "reviewHistory": [],
+ "lodPlan": [
+  {
+   "tier": "near",
+   "distance": 0,
+   "strategy": "full component tree and material layers"
+  },
+  {
+   "tier": "far",
+   "distance": 30,
+   "strategy": "merge static components and reduce local feature geometry"
+  }
+ ],
+ "performanceBudget": {
+  "qualityPriority": "reference-fidelity",
+  "targetTriangles": 250000,
+  "maxDrawCalls": 160,
+  "textureSize": 2048,
+  "fpsTarget": 30,
+  "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+ },
+ "lightingFromPhoto": [
+  {
+   "type": "directional",
+   "role": "key",
+   "direction": [
+    -0.55,
+    0.72,
+    0.42
+   ],
+   "color": "#FFF1DC",
+   "intensity": 3.0,
+   "shadow": "soft ground shadow + contact shadow under eaves"
+  },
+  {
+   "type": "hemisphere",
+   "role": "fill",
+   "sky": "#CDEBE4",
+   "ground": "#B39A6B",
+   "intensity": 1.4
+  },
+  {
+   "type": "directional",
+   "role": "rim",
+   "direction": [
+    0.6,
+    0.3,
+    -0.7
+   ],
+   "color": "#E8FFF6",
+   "intensity": 0.6
+  },
+  {
+   "type": "tone",
+   "toneMapping": "Neutral, exposure 1.0",
+   "note": "ambient occlusion intent under eaves"
+  }
+ ],
+ "proceduralStrategy": [
+  "Block out macro silhouette first.",
+  "Add component hierarchy and joints.",
+  "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+  "Refine forms with bevels, tapers, bends, and procedural noise.",
+  "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+  "Add material variation before adding expensive micro-geometry."
+ ],
+ "animationAnchors": [
+  "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+  "component pivot groups support later local transforms without rebuilding geometry"
+ ],
+ "destructionAnchors": [
+  "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+  "component seams and sockets define plausible break points instead of random explosions"
+ ],
+ "risks": [],
+ "localSpecSearch": {
+  "collection": "core_3d",
+  "query": "Sky Island Cottage",
+  "index": {
+   "status": "hit",
+   "reason": "current",
+   "fingerprint": "53d8d61faf97fb7ed231cd55ab6b314f1e5db8bc39e84c0e8cb68810caadfb3e"
+  },
+  "matches": []
+ },
+ "materialPipeline": {
+  "schemaVersion": 1,
+  "status": "proceed",
+  "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+  "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+  "targetThreshold": 0.7,
+  "unresolvedNotObservedMaterials": [],
+  "regions": [
+   {
+    "componentId": "main-roof-front",
+    "regionId": "red",
+    "specMaterialId": "red-roof",
+    "profileId": "plastic.matte",
+    "status": "proceed"
+   },
+   {
+    "componentId": "gable-infill",
+    "regionId": "gable",
+    "specMaterialId": "gable",
+    "profileId": "wood.unfinished",
+    "status": "proceed"
+   },
+   {
+    "componentId": "main-body",
+    "regionId": "boards",
+    "specMaterialId": "wall-wood",
+    "profileId": "wood.unfinished",
+    "status": "proceed"
+   },
+   {
+    "componentId": "leanto-body",
+    "regionId": "dark-boards",
+    "specMaterialId": "wall-dark",
+    "profileId": "wood.unfinished",
+    "status": "proceed"
+   },
+   {
+    "componentId": "leanto-roof",
+    "regionId": "shingle",
+    "specMaterialId": "shingle",
+    "profileId": "wood.unfinished",
+    "status": "proceed"
+   },
+   {
+    "componentId": "annex-roof",
+    "regionId": "pale",
+    "specMaterialId": "annex-roof",
+    "profileId": "plastic.matte",
+    "status": "proceed"
+   },
+   {
+    "componentId": "annex-fascia",
+    "regionId": "fascia",
+    "specMaterialId": "fascia",
+    "profileId": "wood.unfinished",
+    "status": "proceed"
+   },
+   {
+    "componentId": "gable-window",
+    "regionId": "window",
+    "specMaterialId": "window-dark",
+    "profileId": "plastic.matte",
+    "status": "proceed"
+   }
+  ],
+  "controlledViewsRequired": [
+   "albedo-unlit",
+   "grazing",
+   "neutral-studio"
+  ]
+ },
+ "materialAnalysisHistory": [
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  },
+  {
+   "analysisArtifact": "sky-island-img2/objects/cottage/material-analysis.json",
+   "status": "proceed",
+   "unresolvedNotObservedMaterials": [],
+   "regions": 8
+  }
+ ]
+}

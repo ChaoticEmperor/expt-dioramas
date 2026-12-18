@@ -1,0 +1,3 @@
+[{"id":"island-silhouette","score":0.35,"critique":"plate reads but all children tipped 90 deg; cliff cone points sideways"},
+ {"id":"cliff-depth-profile","score":0.1,"critique":"lathe cone rotated with the plate; no downward tip"},
+ {"id":"corner-crystals","score":0.15,"critique":"crystals point sideways/up, inherited plate rotation"}]

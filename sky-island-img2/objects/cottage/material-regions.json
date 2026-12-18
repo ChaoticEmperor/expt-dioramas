@@ -1,0 +1,125 @@
+{
+ "referenceId": "cottage-crop",
+ "regions": [
+  {
+   "componentId": "main-roof-front",
+   "regionId": "red",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 133,
+    "y": 50,
+    "width": 40,
+    "height": 45
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "matte",
+   "materialSpecId": "red-roof"
+  },
+  {
+   "componentId": "gable-infill",
+   "regionId": "gable",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 196,
+    "y": 112,
+    "width": 16,
+    "height": 20
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "gable"
+  },
+  {
+   "componentId": "main-body",
+   "regionId": "boards",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 187,
+    "y": 267,
+    "width": 30,
+    "height": 45
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "wall-wood"
+  },
+  {
+   "componentId": "leanto-body",
+   "regionId": "dark-boards",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 70,
+    "y": 262,
+    "width": 35,
+    "height": 30
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "wall-dark"
+  },
+  {
+   "componentId": "leanto-roof",
+   "regionId": "shingle",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 50,
+    "y": 187,
+    "width": 60,
+    "height": 45
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "shingle"
+  },
+  {
+   "componentId": "annex-roof",
+   "regionId": "pale",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 240,
+    "y": 190,
+    "width": 55,
+    "height": 30
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "matte",
+   "materialSpecId": "annex-roof"
+  },
+  {
+   "componentId": "annex-fascia",
+   "regionId": "fascia",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 300,
+    "y": 236,
+    "width": 40,
+    "height": 10
+   },
+   "family": "wood",
+   "subtype": "generic",
+   "finish": "unfinished",
+   "materialSpecId": "fascia"
+  },
+  {
+   "componentId": "gable-window",
+   "regionId": "window",
+   "sourceImage": "reference/crop.png",
+   "bbox": {
+    "x": 222,
+    "y": 138,
+    "width": 8,
+    "height": 28
+   },
+   "family": "plastic",
+   "subtype": "generic-polymer",
+   "finish": "matte",
+   "materialSpecId": "window-dark"
+  }
+ ]
+}

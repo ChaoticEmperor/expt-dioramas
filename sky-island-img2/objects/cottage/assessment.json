@@ -1,0 +1,404 @@
+{
+ "targetName": "Sky Island Cottage",
+ "sourceImage": "reference/cottage-isolated.png",
+ "preSpecAssessment": {
+  "objectClass": {
+   "primaryType": "timber-cottage-with-pavilion",
+   "primaryDomain": "object",
+   "formLanguage": [
+    "geometric"
+   ],
+   "structureKind": [
+    "assembly"
+   ],
+   "motionPotential": [
+    "static"
+   ],
+   "materialFamilies": [
+    "wood",
+    "painted-wood"
+   ],
+   "notes": "Observed in crop; see notes/image-analysis.md"
+  },
+  "complexity": {
+   "tier": "complex",
+   "scores": {
+    "silhouetteComplexity": 2,
+    "componentCount": 3,
+    "hierarchyDepth": 2,
+    "repetitionDensity": 2,
+    "materialLayerCount": 2,
+    "localDetailDensity": 2,
+    "occlusionRisk": 1,
+    "actionReadinessNeed": 0
+   },
+   "estimatedCounts": {
+    "macroComponents": 5,
+    "mesoComponents": 14,
+    "microFeatureGroups": 6,
+    "materialLayers": 8,
+    "repetitionSystems": 2
+   },
+   "reasoning": [
+    "L-shaped assembly of a gable house, lean-to and raised pavilion; plank/shingle repetition"
+   ]
+  },
+  "specDepthDecision": {
+   "requiredDepth": "complex",
+   "minimumComponentLevels": [
+    "macro",
+    "meso",
+    "micro"
+   ],
+   "needsRepetitionSystems": true,
+   "needsMaterialLocalOverrides": true,
+   "needsMultipleReviewViews": true,
+   "needsActionReadyHierarchy": true,
+   "rationale": "complex: 3 sub-assemblies with repeated boards"
+  },
+  "unknownsToResolveBeforeImplementation": [],
+  "detailInventory": {
+   "scanMethod": "component-zones",
+   "targetMinDetails": 10,
+   "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+   "details": [
+    {
+     "id": "red-roof-seams",
+     "kind": "groove",
+     "description": "vertical plank seams on red roof",
+     "component": "main-roof-front",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.1,
+      "y0": 0.0,
+      "x1": 0.6,
+      "y1": 0.5
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "gable-window",
+     "kind": "hole",
+     "description": "small dark window in orange gable end",
+     "component": "gable-window",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.52,
+      "y0": 0.35,
+      "x1": 0.58,
+      "y1": 0.47
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "roof-hatch",
+     "kind": "ridge",
+     "description": "cream hatch box on red roof",
+     "component": "roof-hatch",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.23,
+      "y0": 0.27,
+      "x1": 0.3,
+      "y1": 0.34
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "lean-to-shingles",
+     "kind": "groove",
+     "description": "light wood shingle rows on lean-to roof",
+     "component": "leanto-roof",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.03,
+      "y0": 0.38,
+      "x1": 0.5,
+      "y1": 0.76
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "wall-boards",
+     "kind": "groove",
+     "description": "horizontal boards on main walls",
+     "component": "main-body",
+     "confidence": 0.75,
+     "region": {
+      "x0": 0.42,
+      "y0": 0.62,
+      "x1": 0.56,
+      "y1": 0.9
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "leanto-vertical-boards",
+     "kind": "groove",
+     "description": "vertical dark boards on lean-to wall",
+     "component": "leanto-body",
+     "confidence": 0.7,
+     "region": {
+      "x0": 0.14,
+      "y0": 0.68,
+      "x1": 0.42,
+      "y1": 0.86
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "annex-hipped-roof",
+     "kind": "ridge",
+     "description": "pale four-sided hipped roof",
+     "component": "annex-roof",
+     "confidence": 0.9,
+     "region": {
+      "x0": 0.55,
+      "y0": 0.33,
+      "x1": 0.96,
+      "y1": 0.65
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "annex-fascia",
+     "kind": "ridge",
+     "description": "brown fascia band under annex roof",
+     "component": "annex-fascia",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.53,
+      "y0": 0.53,
+      "x1": 0.96,
+      "y1": 0.7
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "annex-finials",
+     "kind": "ridge",
+     "description": "two chimney-like finials on annex roof",
+     "component": "finial-0",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.7,
+      "y0": 0.3,
+      "x1": 0.84,
+      "y1": 0.44
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "annex-posts",
+     "kind": "ridge",
+     "description": "corner posts of the pavilion",
+     "component": "annex-post-0",
+     "confidence": 0.75,
+     "region": {
+      "x0": 0.55,
+      "y0": 0.62,
+      "x1": 0.95,
+      "y1": 0.92
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "annex-deck-stilts",
+     "kind": "ridge",
+     "description": "raised deck on stilts",
+     "component": "annex-deck",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.55,
+      "y0": 0.75,
+      "x1": 0.95,
+      "y1": 1.0
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "crate-window",
+     "kind": "ridge",
+     "description": "crate-like square window on annex",
+     "component": "crate-window",
+     "confidence": 0.7,
+     "region": {
+      "x0": 0.67,
+      "y0": 0.73,
+      "x1": 0.75,
+      "y1": 0.83
+     },
+     "evidenceRef": "reference/cottage-isolated.png",
+     "affects": [
+      "geometry"
+     ]
+    }
+   ]
+  },
+  "anatomy": {
+   "applies": false,
+   "styleHeads": 0.0,
+   "proportions": {
+    "headUnit": 0.0,
+    "torso": 0.0,
+    "legs": 0.0,
+    "shoulderWidth": 0.0,
+    "hipWidth": 0.0
+   },
+   "pose": {
+    "type": "unassessed",
+    "jointAngles": {}
+   },
+   "faceLandmarks": {
+    "eyeLine": 0.0,
+    "eyeSpacing": 0.0,
+    "noseBase": 0.0,
+    "mouthLine": 0.0,
+    "hairline": 0.0
+   },
+   "features": [],
+   "confidence": 0.0,
+   "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+  },
+  "sourceImage": "reference/cottage-isolated.png",
+  "resolvedUnknowns": [
+   "back walls inferred plain",
+   "annex interior dark/plain",
+   "main body sits on ground (no stilts)"
+  ]
+ },
+ "qualityContract": {
+  "qualityBar": "complex",
+  "definitionOfDone": [
+   "crop silhouette IoU >= 0.85 (skill Tier 1)",
+   "close-up side by side beats round-2 cottage",
+   "4 identity groups present"
+  ],
+  "minimumSpecDepth": {
+   "macroComponents": 3,
+   "mesoComponents": 8,
+   "microFeatureGroups": 5,
+   "materialLayers": 3,
+   "repetitionSystems": 1,
+   "reviewViewpoints": 4
+  },
+  "featureGroups": [
+   {
+    "id": "main-roof",
+    "name": "Steep red gable roof",
+    "required": true,
+    "qualityCriteria": [
+     "pitch ~55 deg",
+     "overhang at gable"
+    ],
+    "evidenceRefs": [
+     "detail:red-roof-seams"
+    ],
+    "failureModes": [
+     "shallow roof"
+    ]
+   },
+   {
+    "id": "leanto",
+    "name": "Low shingle lean-to",
+    "required": true,
+    "qualityCriteria": [
+     "pitch ~25 deg, sweeps below main eave"
+    ],
+    "evidenceRefs": [
+     "detail:lean-to-shingles"
+    ],
+    "failureModes": [
+     "missing lean-to"
+    ]
+   },
+   {
+    "id": "annex",
+    "name": "Raised pavilion",
+    "required": true,
+    "qualityCriteria": [
+     "hipped pale roof",
+     "deck on stilts",
+     "posts"
+    ],
+    "evidenceRefs": [
+     "detail:annex-hipped-roof"
+    ],
+    "failureModes": [
+     "annex on ground"
+    ]
+   },
+   {
+    "id": "gable",
+    "name": "Window gable end",
+    "required": true,
+    "qualityCriteria": [
+     "orange infill + dark window"
+    ],
+    "evidenceRefs": [
+     "detail:gable-window"
+    ],
+    "failureModes": [
+     "red gable end"
+    ]
+   }
+  ],
+  "visualDeltaChecks": [
+   "silhouette IoU",
+   "comparison sheet",
+   "close-up orbit"
+  ],
+  "antiShallowSpecRules": [
+   "roof is slabs + infill, not one red prism",
+   "annex raised on a deck"
+  ],
+  "mustNotDo": [
+   "no image-to-3D or text-to-3D generation",
+   "no projected photo textures"
+  ]
+ },
+ "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+ "localSpecSearch": {
+  "collection": "core_3d",
+  "query": "Sky Island Cottage",
+  "index": {
+   "status": "hit",
+   "reason": "current",
+   "fingerprint": "53d8d61faf97fb7ed231cd55ab6b314f1e5db8bc39e84c0e8cb68810caadfb3e"
+  },
+  "matches": []
+ }
+}

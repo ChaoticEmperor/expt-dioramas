@@ -1,0 +1,4 @@
+[{"id":"island-silhouette","score":0.6,"critique":"slab + cone reads; plate back edge sits higher than reference, no back tree wall"},
+ {"id":"cliff-depth-profile","score":0.55,"critique":"keel tip at measured front point but tip projects ~95px above the reference tip; walls not vertical enough"},
+ {"id":"corner-crystals","score":0.65,"critique":"crystals at measured corner pixels; smooth cones, not faceted clusters"},
+ {"id":"rock-spire","score":0.6,"critique":"cone in the right place, too smooth and regular"}]

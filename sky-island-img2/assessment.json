@@ -1,0 +1,565 @@
+{
+ "targetName": "Floating Sky Island Diorama",
+ "sourceImage": "reference/reference.png",
+ "preSpecAssessment": {
+  "objectClass": {
+   "primaryType": "floating-island-diorama",
+   "primaryDomain": "object",
+   "formLanguage": [
+    "organic",
+    "faceted-low-poly"
+   ],
+   "structureKind": [
+    "assembly",
+    "terrain-slab",
+    "scattered-props"
+   ],
+   "motionPotential": [
+    "static",
+    "ambient-sway"
+   ],
+   "materialFamilies": [
+    "matte-terrain",
+    "wood",
+    "ceramic-roof",
+    "stone",
+    "foliage"
+   ],
+   "notes": "Observed from reference: bounded island prop; treated as one composite object (see notes/suitability.md)."
+  },
+  "complexity": {
+   "tier": "ultra-complex",
+   "scores": {
+    "silhouetteComplexity": 3,
+    "componentCount": 3,
+    "hierarchyDepth": 3,
+    "repetitionDensity": 3,
+    "materialLayerCount": 3,
+    "localDetailDensity": 3,
+    "occlusionRisk": 3,
+    "actionReadinessNeed": 1
+   },
+   "estimatedCounts": {
+    "macroComponents": 9,
+    "mesoComponents": 20,
+    "microFeatureGroups": 10,
+    "materialLayers": 10,
+    "repetitionSystems": 6
+   },
+   "reasoning": [
+    "~100 trees, 2 buildings with sub-assemblies, faceted cliff of hundreds of facets, 5 path branches, crystals.",
+    "Repetition dominates: trees, cliff facets, crystals, pavers, flowers, petals."
+   ]
+  },
+  "specDepthDecision": {
+   "requiredDepth": "ultra-complex",
+   "minimumComponentLevels": [
+    "macro",
+    "meso",
+    "micro"
+   ],
+   "needsRepetitionSystems": true,
+   "needsMaterialLocalOverrides": true,
+   "needsMultipleReviewViews": true,
+   "needsActionReadyHierarchy": true,
+   "rationale": "Ultra-complex: many repeated systems and two multi-part buildings."
+  },
+  "unknownsToResolveBeforeImplementation": [],
+  "detailInventory": {
+   "scanMethod": "component-zones",
+   "targetMinDetails": 16,
+   "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+   "details": [
+    {
+     "id": "cliff-facets",
+     "kind": "ridge",
+     "description": "faceted vertical prism columns over whole underside",
+     "component": "cliff",
+     "confidence": 0.9,
+     "region": {
+      "x0": 0.15,
+      "y0": 0.45,
+      "x1": 0.9,
+      "y1": 0.98
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "cliff-tone-banding",
+     "kind": "stain",
+     "description": "three-tone facet colours: light tan, mid brown, dark brown",
+     "component": "cliff",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.15,
+      "y0": 0.45,
+      "x1": 0.9,
+      "y1": 0.98
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "rim-lip",
+     "kind": "ridge",
+     "description": "thin rounded grass lip overhanging cliff top",
+     "component": "grass-plate",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.15,
+      "y0": 0.4,
+      "x1": 0.9,
+      "y1": 0.75
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "crystal-clusters",
+     "kind": "chip",
+     "description": "white faceted crystal spikes hanging at left/right front corners",
+     "component": "crystals",
+     "confidence": 0.9,
+     "region": {
+      "x0": 0.13,
+      "y0": 0.55,
+      "x1": 0.9,
+      "y1": 0.98
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "cliff-trees",
+     "kind": "groove",
+     "description": "egg-shaped crowns attached to cliff face",
+     "component": "cliff-trees",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.3,
+      "y0": 0.55,
+      "x1": 0.8,
+      "y1": 0.95
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "paver-joints",
+     "kind": "groove",
+     "description": "paver ribbon paths with cross joints",
+     "component": "paths",
+     "confidence": 0.75,
+     "region": {
+      "x0": 0.35,
+      "y0": 0.3,
+      "x1": 0.75,
+      "y1": 0.7
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "cabin-stilts",
+     "kind": "hole",
+     "description": "cabin raised on stilts with porch",
+     "component": "cabin",
+     "confidence": 0.7,
+     "region": {
+      "x0": 0.3,
+      "y0": 0.2,
+      "x1": 0.42,
+      "y1": 0.45
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "cabin-chimney",
+     "kind": "ridge",
+     "description": "brick chimney at left of roof ridge",
+     "component": "cabin",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.35,
+      "y0": 0.2,
+      "x1": 0.38,
+      "y1": 0.27
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "roof-planks",
+     "kind": "groove",
+     "description": "plank/shingle lines on both roofs",
+     "component": "roofs",
+     "confidence": 0.75,
+     "region": {
+      "x0": 0.3,
+      "y0": 0.2,
+      "x1": 0.75,
+      "y1": 0.5
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "cottage-annex",
+     "kind": "ridge",
+     "description": "grey hipped-roof annex at cottage front-right",
+     "component": "cottage",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.65,
+      "y0": 0.4,
+      "x1": 0.74,
+      "y1": 0.55
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "rock-spire",
+     "kind": "ridge",
+     "description": "tall grey faceted rock spire at back centre",
+     "component": "rock-spire",
+     "confidence": 0.9,
+     "region": {
+      "x0": 0.5,
+      "y0": 0.0,
+      "x1": 0.63,
+      "y1": 0.3
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "side-outcrops",
+     "kind": "ridge",
+     "description": "grey boulder outcrops left of cabin and right of cottage",
+     "component": "outcrops",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.27,
+      "y0": 0.28,
+      "x1": 0.8,
+      "y1": 0.5
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "flower-garden",
+     "kind": "stain",
+     "description": "red/orange/pink flower clumps front-left",
+     "component": "garden",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.32,
+      "y0": 0.43,
+      "x1": 0.5,
+      "y1": 0.66
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "pond",
+     "kind": "hole",
+     "description": "small light-blue pond near front path",
+     "component": "pond",
+     "confidence": 0.8,
+     "region": {
+      "x0": 0.5,
+      "y0": 0.59,
+      "x1": 0.55,
+      "y1": 0.64
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "parasol-table-bench",
+     "kind": "ridge",
+     "description": "white parasol, round table, bench on lawn",
+     "component": "furniture",
+     "confidence": 0.7,
+     "region": {
+      "x0": 0.44,
+      "y0": 0.38,
+      "x1": 0.58,
+      "y1": 0.62
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "cloud-pair",
+     "kind": "chip",
+     "description": "two large faceted cream clouds top-left and top-right",
+     "component": "clouds",
+     "confidence": 0.9,
+     "region": {
+      "x0": 0.08,
+      "y0": 0.0,
+      "x1": 0.9,
+      "y1": 0.3
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "geometry"
+     ]
+    },
+    {
+     "id": "foliage-tone",
+     "kind": "stain",
+     "description": "crowns lit yellow-green top, dark green base",
+     "component": "trees",
+     "confidence": 0.85,
+     "region": {
+      "x0": 0.1,
+      "y0": 0.0,
+      "x1": 0.9,
+      "y1": 0.95
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "material"
+     ]
+    },
+    {
+     "id": "petals",
+     "kind": "decal",
+     "description": "white petals drifting right/bottom",
+     "component": "petals",
+     "confidence": 0.6,
+     "region": {
+      "x0": 0.65,
+      "y0": 0.3,
+      "x1": 0.97,
+      "y1": 0.95
+     },
+     "evidenceRef": "reference/reference.png",
+     "affects": [
+      "material"
+     ]
+    }
+   ]
+  },
+  "anatomy": {
+   "applies": false,
+   "styleHeads": 0.0,
+   "proportions": {
+    "headUnit": 0.0,
+    "torso": 0.0,
+    "legs": 0.0,
+    "shoulderWidth": 0.0,
+    "hipWidth": 0.0
+   },
+   "pose": {
+    "type": "unassessed",
+    "jointAngles": {}
+   },
+   "faceLandmarks": {
+    "eyeLine": 0.0,
+    "eyeSpacing": 0.0,
+    "noseBase": 0.0,
+    "mouthLine": 0.0,
+    "hairline": 0.0
+   },
+   "features": [],
+   "confidence": 0.0,
+   "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+  },
+  "sourceImage": "reference/reference.png",
+  "resolvedUnknowns": [
+   "back rim/cliff: resolved as inferred continuation of the traced outline (labelled inferred)",
+   "house backs/interiors: inferred plain walls (labelled inferred)",
+   "camera: fixed fov 22 el 28 az -36 from round-2 trace (labelled assumption)",
+   "scale: island ~22 units wide (convention)"
+  ]
+ },
+ "qualityContract": {
+  "qualityBar": "ultra-complex",
+  "definitionOfDone": [
+   "default view silhouette IoU >= 0.80 vs reference",
+   "no holes or floating parts from 9 orbit views",
+   "all 7 identity features present",
+   "palette per material within dE 10"
+  ],
+  "minimumSpecDepth": {
+   "macroComponents": 5,
+   "mesoComponents": 16,
+   "microFeatureGroups": 8,
+   "materialLayers": 4,
+   "repetitionSystems": 2,
+   "reviewViewpoints": 5
+  },
+  "featureGroups": [
+   {
+    "id": "cliff",
+    "name": "Cliff underside",
+    "required": true,
+    "qualityCriteria": [
+     "deep faceted cone, tip front-centre",
+     "three facet tones"
+    ],
+    "evidenceRefs": [
+     "detail:cliff-facets"
+    ],
+    "failureModes": [
+     "shallow cliff",
+     "smooth cone"
+    ]
+   },
+   {
+    "id": "crystals",
+    "name": "Hanging crystals",
+    "required": true,
+    "qualityCriteria": [
+     "white spikes at both front corners"
+    ],
+    "evidenceRefs": [
+     "detail:crystal-clusters"
+    ],
+    "failureModes": [
+     "missing corner crystals"
+    ]
+   },
+   {
+    "id": "buildings",
+    "name": "Two cottages",
+    "required": true,
+    "qualityCriteria": [
+     "cabin back-left on stilts",
+     "red cottage + grey annex right"
+    ],
+    "evidenceRefs": [
+     "detail:cottage-annex"
+    ],
+    "failureModes": [
+     "wrong facing",
+     "missing annex"
+    ]
+   },
+   {
+    "id": "paths",
+    "name": "Paths and lawn",
+    "required": true,
+    "qualityCriteria": [
+     "Y-branching paver ribbons flush with lawn"
+    ],
+    "evidenceRefs": [
+     "detail:paver-joints"
+    ],
+    "failureModes": [
+     "paths floating"
+    ]
+   },
+   {
+    "id": "trees",
+    "name": "Tree population",
+    "required": true,
+    "qualityCriteria": [
+     "egg crowns, lit tops",
+     "cliff trees on the face"
+    ],
+    "evidenceRefs": [
+     "detail:foliage-tone"
+    ],
+    "failureModes": [
+     "sparse back",
+     "sphere lollipops"
+    ]
+   },
+   {
+    "id": "rocks",
+    "name": "Rock spire and outcrops",
+    "required": true,
+    "qualityCriteria": [
+     "tall grey spire back-centre"
+    ],
+    "evidenceRefs": [
+     "detail:rock-spire"
+    ],
+    "failureModes": [
+     "missing spire"
+    ]
+   },
+   {
+    "id": "clouds",
+    "name": "Clouds",
+    "required": true,
+    "qualityCriteria": [
+     "two faceted clouds top corners"
+    ],
+    "evidenceRefs": [
+     "detail:cloud-pair"
+    ],
+    "failureModes": [
+     "clouds over island"
+    ]
+   }
+  ],
+  "visualDeltaChecks": [
+   "silhouette IoU",
+   "edge chamfer",
+   "per-region CIEDE2000",
+   "LPIPS",
+   "side-by-side sheet"
+  ],
+  "antiShallowSpecRules": [
+   "no single-box cliff",
+   "trees must be repetition systems",
+   "buildings need >=4 sub-parts"
+  ],
+  "mustNotDo": [
+   "no image-to-3D or text-to-3D generation (user constraint)",
+   "no projected photo textures",
+   "no single-box cliff"
+  ]
+ },
+ "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+ "localSpecSearch": {
+  "collection": "core_3d",
+  "query": "Floating Sky Island Diorama",
+  "index": {
+   "status": "hit",
+   "reason": "current",
+   "fingerprint": "53d8d61faf97fb7ed231cd55ab6b314f1e5db8bc39e84c0e8cb68810caadfb3e"
+  },
+  "matches": []
+ }
+}

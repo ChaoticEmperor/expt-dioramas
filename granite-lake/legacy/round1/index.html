@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Granite Lake — procedural diorama</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f2f4f6; font-family: ui-sans-serif, system-ui, sans-serif; }
+    canvas { display: block; }
+    #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #5d6876; font-size: 13px; letter-spacing: .04em; }
+    #ui { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+    #ui button, #ui a { font: inherit; color: #334; background: rgba(255,255,255,.8); border: 1px solid rgba(40,60,90,.2);
+      border-radius: 6px; padding: 5px 10px; cursor: pointer; text-decoration: none; }
+    #ui button:hover, #ui a:hover { background: #fff; }
+    #hint { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); color: #5d6876; font-size: 13px; opacity: .7; pointer-events: none; }
+    body.capture #ui, body.capture #hint { display: none; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+        "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+        "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="status">splitting the granite…</div>
+  <div id="ui">
+    <a href="../../../" title="Back to the gallery">← All dioramas</a>
+    <button type="button" data-view="top">Top</button>
+    <button type="button" data-view="persp">Perspective</button>
+    <button type="button" data-view="left">Left</button>
+    <button type="button" data-view="right">Right</button>
+  </div>
+  <div id="hint">drag to orbit · scroll to zoom · right-drag to pan</div>
+  <script>if (new URLSearchParams(location.search).has('capture')) document.body.classList.add('capture');</script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

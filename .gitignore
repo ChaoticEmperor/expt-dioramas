@@ -1,0 +1,22 @@
+# local environments and scratch
+tools-venv/
+node_modules/
+.playwright-mcp/
+.trash/
+__pycache__/
+*.pyc
+.DS_Store
+
+# third-party skill packs: linked in skill-trials/THIRD_PARTY_SKILLS.md, not copied
+skill-trials/skills/
+
+# per-trial review captures and reference copies (regenerable; the final default views are kept)
+skill-trials/*/review/
+!skill-trials/*/review/final/
+skill-trials/*/review/final/*
+!skill-trials/*/review/final/default.png
+skill-trials/*/reference/
+
+# big intermediates
+sky-island/reference/seg/masks.pkl
+sky-island-img2/.img2threejs/

@@ -1,0 +1,231 @@
+{
+ "component": {
+  "id": "root",
+  "name": "Floating Sky Island Diorama",
+  "level": "macro",
+  "role": "body",
+  "importance": 1.0,
+  "confidence": 0.5,
+  "primitive": "box",
+  "topologyClass": "assembled-solid",
+  "topologyRationale": "Placeholder root blockout; reclassify per Workstream A's decision tree (grimoire/intake/surface_topology.md) once real geometry is authored.",
+  "geometryDescriptor": {
+   "topologyIntent": "low-poly blockout with bevel-ready edges",
+   "edgeTreatment": {
+    "type": "none",
+    "bevelRadius": 0.0,
+    "segments": 1
+   },
+   "deformationStack": [],
+   "uvStrategy": "generated procedural coordinates",
+   "normalStrategy": "vertex normals from generated geometry"
+  },
+  "parent": null,
+  "attachment": null,
+  "dimensions": {
+   "width": 1.0,
+   "height": 1.0,
+   "depth": 1.0,
+   "units": "relative",
+   "confidence": 0.5
+  },
+  "transform": {
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "actionProfile": {
+   "animationRole": "root",
+   "pivot": {
+    "mode": "center",
+    "localPosition": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "confidence": 0.5
+   },
+   "transformChannels": {
+    "translate": true,
+    "rotate": true,
+    "scale": true,
+    "bend": false,
+    "twist": false,
+    "detach": false,
+    "visibility": true,
+    "materialState": true
+   },
+   "sockets": [],
+   "collider": {
+    "type": "box",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "isTrigger": false,
+    "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+   },
+   "constraints": [],
+   "destruction": {
+    "breakable": false,
+    "fractureGroup": "root",
+    "seamRefs": [],
+    "detachableFragments": [],
+    "breakImpulse": 0.0,
+    "debrisMaterial": "base"
+   }
+  },
+  "material": "base",
+  "materialLayers": [
+   "base"
+  ],
+  "deformations": [],
+  "joints": [],
+  "seams": [],
+  "localFeatures": [],
+  "surfaceDetail": {
+   "macroRoughness": 0.0,
+   "microRoughness": 0.0,
+   "bumpAmplitude": 0.0,
+   "normalPattern": "",
+   "displacementPattern": "",
+   "occlusionPattern": "",
+   "edgeWearPattern": "",
+   "notes": ""
+  },
+  "evidenceRefs": [
+   "full-object"
+  ],
+  "details": [],
+  "fidelityTier": "blockout"
+ },
+ "material": {
+  "id": "base",
+  "name": "Base material",
+  "type": "standard",
+  "shaderModel": "MeshStandardMaterial / PBR approximation",
+  "baseColor": "#8A7A5F",
+  "color": "#8A7A5F",
+  "albedo": {
+   "dominant": "#8A7A5F",
+   "secondary": [
+    "#6E614B",
+    "#A08F70"
+   ],
+   "samplingNotes": "Use image-observed local color zones, not a single averaged color."
+  },
+  "colorVariation": {
+   "palette": [
+    "#8A7A5F",
+    "#6E614B",
+    "#A08F70"
+   ],
+   "pattern": "mottled",
+   "amplitude": 0.15,
+   "heightCorrelation": 0.3
+  },
+  "textureResolution": 1024,
+  "textureProjection": {
+   "mode": "uv",
+   "repeat": [
+    2.0,
+    2.0
+   ],
+   "anisotropy": 8,
+   "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+  },
+  "surfaceFrequencyBands": [
+   {
+    "id": "macro",
+    "frequency": 2.0,
+    "amplitude": 0.42,
+    "role": "broad color and height breakup"
+   },
+   {
+    "id": "meso",
+    "frequency": 12.0,
+    "amplitude": 0.22,
+    "role": "ridges, pores, grain, dents, or equivalent visible relief"
+   },
+   {
+    "id": "micro",
+    "frequency": 56.0,
+    "amplitude": 0.08,
+    "role": "highlight breakup visible under grazing light"
+   }
+  ],
+  "roughness": {
+   "base": 0.75,
+   "variation": 0.15,
+   "map": "independent-procedural-field",
+   "localResponse": "higher roughness in cavities, lower roughness on worn edges"
+  },
+  "metalness": {
+   "base": 0.0,
+   "variation": 0.0
+  },
+  "normal": {
+   "pattern": "derived-from-independent-height-field",
+   "strength": 0.35,
+   "scale": 24.0,
+   "space": "tangent"
+  },
+  "bump": {
+   "pattern": "none",
+   "amplitude": 0.0,
+   "scale": 1.0
+  },
+  "displacement": {
+   "pattern": "none",
+   "amplitude": 0.0,
+   "scale": 1.0,
+   "silhouetteAffects": false
+  },
+  "ambientOcclusion": {
+   "cavityStrength": 0.25,
+   "contactShadowBias": 0.35,
+   "notes": "Darken creases, seams, intersections, and recessed local features."
+  },
+  "wear": {
+   "edgeWear": 0.0,
+   "scratches": [],
+   "chips": []
+  },
+  "dirt": {
+   "amount": 0.0,
+   "cavityBias": 0.0,
+   "color": "#2F2A22"
+  },
+  "localOverrides": [],
+  "shaderNotes": [
+   "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+   "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+   "Use normal/bump/displacement only when they map to observed surface relief.",
+   "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+  ],
+  "notes": "Replace with image-derived color, roughness, noise, and edge-wear notes."
+ }
+}

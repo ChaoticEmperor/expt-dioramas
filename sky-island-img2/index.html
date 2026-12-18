@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Island · img2threejs run</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #6aad9d; font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui { position: fixed; left: 16px; top: 16px; display: flex; gap: 8px; }
+  #ui a, #ui button { background: rgba(255,255,255,.85); color: #213; border: 0; border-radius: 6px; padding: 7px 12px; text-decoration: none; cursor: pointer; font: inherit; }
+  #note { position: fixed; left: 16px; bottom: 14px; color: #fff; text-shadow: 0 1px 2px #0006; max-width: 520px; }
+  body.capture #ui, body.capture #note { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="ui">
+  <a href="../">← All dioramas</a>
+  <button id="reset">Reset view</button>
+  <button id="spin">Turntable</button>
+</div>
+<div id="note">Built with the img2threejs skill (procedural-generic, spec → generated factory). Compare: <a style="color:#fff" href="../sky-island/">round 2</a>.</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

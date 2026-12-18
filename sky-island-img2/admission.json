@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "reference",
+    "sourcePath": "sky-island-img2/reference/reference-isolated.png",
+    "width": 2626,
+    "height": 1472,
+    "foregroundCoverage": 0.5648,
+    "largestComponentFraction": 1.0,
+    "pHash": 18059639808356688938,
+    "duplicateOfHash": null
+  }
+}

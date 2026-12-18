@@ -1,0 +1,9 @@
+{
+  "name": "expt-dioramas",
+  "private": true,
+  "description": "Procedural three.js dioramas recreated from reference images, with the capture / trace / score tooling",
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.67.0-alpha-2026-12-17"
+  }
+}

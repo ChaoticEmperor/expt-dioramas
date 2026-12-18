@@ -1,0 +1,11 @@
+{
+  "path": "sky-island-img2/reference/reference-isolated.png",
+  "type": "png",
+  "bytes": 3227514,
+  "width": 2626,
+  "height": 1472,
+  "aspectRatio": 1.783967391304348,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}

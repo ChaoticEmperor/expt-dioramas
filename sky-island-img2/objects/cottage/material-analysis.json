@@ -1,0 +1,3559 @@
+{
+  "schemaVersion": 1,
+  "kind": "img2threejs.material-analysis",
+  "referenceId": "cottage-crop",
+  "manifest": "sky-island-img2/objects/cottage/material-regions.json",
+  "registry": "~/.img2threejs/releases/6717911d843785cbd9c7f5dadc2f1730c4fc4830/img2threejs/docs/materials/material-reference.json",
+  "targetThreshold": 0.7,
+  "notObservedMaterials": [],
+  "unresolvedNotObservedMaterials": [],
+  "regions": [
+    {
+      "componentId": "main-roof-front",
+      "regionId": "red",
+      "materialSpecId": "red-roof",
+      "hypothesis": {
+        "componentId": "main-roof-front",
+        "regionId": "red",
+        "materialId": null,
+        "family": "plastic",
+        "subtype": "generic-polymer",
+        "finish": "matte",
+        "aliases": [],
+        "confidence": 0.751,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "plastic.matte",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.751,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+            "bbox": {
+              "x": 133,
+              "y": 50,
+              "width": 40,
+              "height": 45
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0119
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.751,
+            "estimatedFidelity": 0.751,
+            "targetThreshold": 0.7,
+            "materialId": "red-roof",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red",
+            "palette": [
+              "#B85537",
+              "#A64A30",
+              "#AF5033",
+              "#BE5A3B",
+              "#9C4128"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_albedo.png",
+                "url": "red-roof_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_roughness.png",
+                "url": "red-roof_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_height.png",
+                "url": "red-roof_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_normal.png",
+                "url": "red-roof_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_ao.png",
+                "url": "red-roof_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 40,
+              "sourceHeight": 45,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 40,
+                "height": 45
+              },
+              "mask": {
+                "backgroundColor": "#AB4C34",
+                "backgroundNoise": 27.074,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 1.0
+              },
+              "mapStats": {
+                "valueRange": 0.1114,
+                "heightP90Gradient": 0.08899,
+                "roughnessBase": 0.73,
+                "roughnessVariation": 0.156,
+                "normalStrength": 0.261,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#B85537",
+                "#A64A30",
+                "#AF5033",
+                "#BE5A3B",
+                "#9C4128"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+              "low value range weakens height/roughness inference"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#9D442D",
+              "#A74A30",
+              "#B14F32",
+              "#B85537",
+              "#BE573A"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "vertical",
+            "stats": {
+              "meanLum": 105.6,
+              "meanSaturation": 0.708,
+              "gradientStrength": 0.088,
+              "mottle": 0.011,
+              "streakRatio": 1.49,
+              "hueSpread": 0.0,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "plastic.matte",
+        "family": "plastic",
+        "subtype": "generic-polymer",
+        "finish": "matte",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.68,
+          "ior": 1.5
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap"
+        ],
+        "optionalMaps": [
+          "normalMap",
+          "aoMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "adobe.pbr-guide-1",
+          "google.filament-pbr",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "coloured diffuse body",
+          "broad neutral highlight",
+          "mold seams or fine stipple"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+        "bbox": {
+          "x": 133,
+          "y": 50,
+          "width": 40,
+          "height": 45
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0119
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#9D442D",
+          "#A74A30",
+          "#B14F32",
+          "#B85537",
+          "#BE573A"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "vertical",
+        "stats": {
+          "meanLum": 105.6,
+          "meanSaturation": 0.708,
+          "gradientStrength": 0.088,
+          "mottle": 0.011,
+          "streakRatio": 1.49,
+          "hueSpread": 0.0,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.751,
+        "estimatedFidelity": 0.751,
+        "targetThreshold": 0.7,
+        "materialId": "red-roof",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red",
+        "palette": [
+          "#B85537",
+          "#A64A30",
+          "#AF5033",
+          "#BE5A3B",
+          "#9C4128"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_albedo.png",
+            "url": "red-roof_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_roughness.png",
+            "url": "red-roof_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_height.png",
+            "url": "red-roof_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_normal.png",
+            "url": "red-roof_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_ao.png",
+            "url": "red-roof_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 40,
+          "sourceHeight": 45,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 40,
+            "height": 45
+          },
+          "mask": {
+            "backgroundColor": "#AB4C34",
+            "backgroundNoise": 27.074,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.1114,
+            "heightP90Gradient": 0.08899,
+            "roughnessBase": 0.73,
+            "roughnessVariation": 0.156,
+            "normalStrength": 0.261,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#B85537",
+            "#A64A30",
+            "#AF5033",
+            "#BE5A3B",
+            "#9C4128"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/00-red.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.751,
+        "estimatedFidelity": 0.751,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_albedo.png",
+            "url": "red-roof_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_roughness.png",
+            "url": "red-roof_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_height.png",
+            "url": "red-roof_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_normal.png",
+            "url": "red-roof_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_ao.png",
+            "url": "red-roof_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 40,
+          "sourceHeight": 45,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 40,
+            "height": 45
+          },
+          "mask": {
+            "backgroundColor": "#AB4C34",
+            "backgroundNoise": 27.074,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.1114,
+            "heightP90Gradient": 0.08899,
+            "roughnessBase": 0.73,
+            "roughnessVariation": 0.156,
+            "normalStrength": 0.261,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#B85537",
+            "#A64A30",
+            "#AF5033",
+            "#BE5A3B",
+            "#9C4128"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_albedo.png",
+          "url": "red-roof_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_roughness.png",
+          "url": "red-roof_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_height.png",
+          "url": "red-roof_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_normal.png",
+          "url": "red-roof_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-00-red/red-roof_ao.png",
+          "url": "red-roof_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "gable-infill",
+      "regionId": "gable",
+      "materialSpecId": "gable",
+      "hypothesis": {
+        "componentId": "gable-infill",
+        "regionId": "gable",
+        "materialId": null,
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "aliases": [],
+        "confidence": 0.778,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "wood.unfinished",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.778,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+            "bbox": {
+              "x": 196,
+              "y": 112,
+              "width": 16,
+              "height": 20
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0021
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.778,
+            "estimatedFidelity": 0.778,
+            "targetThreshold": 0.7,
+            "materialId": "gable",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable",
+            "palette": [
+              "#C75B3B",
+              "#CC6040",
+              "#D36746",
+              "#B2492C",
+              "#F5915B"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_albedo.png",
+                "url": "gable_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_roughness.png",
+                "url": "gable_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_height.png",
+                "url": "gable_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_normal.png",
+                "url": "gable_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_ao.png",
+                "url": "gable_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 16,
+              "sourceHeight": 20,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 16,
+                "height": 20
+              },
+              "mask": {
+                "backgroundColor": "#CA5F3E",
+                "backgroundNoise": 53.245,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 1.0
+              },
+              "mapStats": {
+                "valueRange": 0.2753,
+                "heightP90Gradient": 0.03269,
+                "roughnessBase": 0.692,
+                "roughnessVariation": 0.06,
+                "normalStrength": 0.195,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#C75B3B",
+                "#CC6040",
+                "#D36746",
+                "#B2492C",
+                "#F5915B"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#C4593A",
+              "#C95D3E",
+              "#C75C3C",
+              "#CD6340",
+              "#E17B4D"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "horizontal",
+            "stats": {
+              "meanLum": 126.2,
+              "meanSaturation": 0.69,
+              "gradientStrength": 0.121,
+              "mottle": 0.007,
+              "streakRatio": 1.3,
+              "hueSpread": 0.001,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "wood.unfinished",
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.72,
+          "anisotropy": 0.12
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap",
+          "normalMap"
+        ],
+        "optionalMaps": [
+          "aoMap",
+          "anisotropyMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "three.texture",
+          "adobe.pbr-guide-1",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "directional grain",
+          "pores and growth rings",
+          "roughness follows grain and wear"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+        "bbox": {
+          "x": 196,
+          "y": 112,
+          "width": 16,
+          "height": 20
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0021
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#C4593A",
+          "#C95D3E",
+          "#C75C3C",
+          "#CD6340",
+          "#E17B4D"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "horizontal",
+        "stats": {
+          "meanLum": 126.2,
+          "meanSaturation": 0.69,
+          "gradientStrength": 0.121,
+          "mottle": 0.007,
+          "streakRatio": 1.3,
+          "hueSpread": 0.001,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.778,
+        "estimatedFidelity": 0.778,
+        "targetThreshold": 0.7,
+        "materialId": "gable",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable",
+        "palette": [
+          "#C75B3B",
+          "#CC6040",
+          "#D36746",
+          "#B2492C",
+          "#F5915B"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_albedo.png",
+            "url": "gable_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_roughness.png",
+            "url": "gable_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_height.png",
+            "url": "gable_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_normal.png",
+            "url": "gable_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_ao.png",
+            "url": "gable_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 16,
+          "sourceHeight": 20,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 16,
+            "height": 20
+          },
+          "mask": {
+            "backgroundColor": "#CA5F3E",
+            "backgroundNoise": 53.245,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2753,
+            "heightP90Gradient": 0.03269,
+            "roughnessBase": 0.692,
+            "roughnessVariation": 0.06,
+            "normalStrength": 0.195,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#C75B3B",
+            "#CC6040",
+            "#D36746",
+            "#B2492C",
+            "#F5915B"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/01-gable.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.778,
+        "estimatedFidelity": 0.778,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_albedo.png",
+            "url": "gable_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_roughness.png",
+            "url": "gable_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_height.png",
+            "url": "gable_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_normal.png",
+            "url": "gable_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_ao.png",
+            "url": "gable_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 16,
+          "sourceHeight": 20,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 16,
+            "height": 20
+          },
+          "mask": {
+            "backgroundColor": "#CA5F3E",
+            "backgroundNoise": 53.245,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2753,
+            "heightP90Gradient": 0.03269,
+            "roughnessBase": 0.692,
+            "roughnessVariation": 0.06,
+            "normalStrength": 0.195,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#C75B3B",
+            "#CC6040",
+            "#D36746",
+            "#B2492C",
+            "#F5915B"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_albedo.png",
+          "url": "gable_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_roughness.png",
+          "url": "gable_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_height.png",
+          "url": "gable_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_normal.png",
+          "url": "gable_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-01-gable/gable_ao.png",
+          "url": "gable_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "main-body",
+      "regionId": "boards",
+      "materialSpecId": "wall-wood",
+      "hypothesis": {
+        "componentId": "main-body",
+        "regionId": "boards",
+        "materialId": null,
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "aliases": [],
+        "confidence": 0.751,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "wood.unfinished",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.751,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+            "bbox": {
+              "x": 187,
+              "y": 267,
+              "width": 30,
+              "height": 45
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0089
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.751,
+            "estimatedFidelity": 0.751,
+            "targetThreshold": 0.7,
+            "materialId": "wall-wood",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards",
+            "palette": [
+              "#58382E",
+              "#4F312A",
+              "#603E32",
+              "#6A4736",
+              "#452924"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_albedo.png",
+                "url": "wall-wood_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_roughness.png",
+                "url": "wall-wood_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_height.png",
+                "url": "wall-wood_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_normal.png",
+                "url": "wall-wood_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_ao.png",
+                "url": "wall-wood_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 30,
+              "sourceHeight": 45,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 30,
+                "height": 45
+              },
+              "mask": {
+                "backgroundColor": "#4D2F29",
+                "backgroundNoise": 11.576,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 1.0
+              },
+              "mapStats": {
+                "valueRange": 0.1131,
+                "heightP90Gradient": 0.08997,
+                "roughnessBase": 0.737,
+                "roughnessVariation": 0.159,
+                "normalStrength": 0.262,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#58382E",
+                "#4F312A",
+                "#603E32",
+                "#6A4736",
+                "#452924"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+              "low value range weakens height/roughness inference"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#472B27",
+              "#53332B",
+              "#5D3D31",
+              "#5B3B2F",
+              "#5C3C30"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "vertical",
+            "stats": {
+              "meanLum": 65.1,
+              "meanSaturation": 0.476,
+              "gradientStrength": 0.083,
+              "mottle": 0.006,
+              "streakRatio": 0.41,
+              "hueSpread": 0.003,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "wood.unfinished",
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.72,
+          "anisotropy": 0.12
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap",
+          "normalMap"
+        ],
+        "optionalMaps": [
+          "aoMap",
+          "anisotropyMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "three.texture",
+          "adobe.pbr-guide-1",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "directional grain",
+          "pores and growth rings",
+          "roughness follows grain and wear"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "directional surface frequency",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+        "bbox": {
+          "x": 187,
+          "y": 267,
+          "width": 30,
+          "height": 45
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0089
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#472B27",
+          "#53332B",
+          "#5D3D31",
+          "#5B3B2F",
+          "#5C3C30"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "vertical",
+        "stats": {
+          "meanLum": 65.1,
+          "meanSaturation": 0.476,
+          "gradientStrength": 0.083,
+          "mottle": 0.006,
+          "streakRatio": 0.41,
+          "hueSpread": 0.003,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.751,
+        "estimatedFidelity": 0.751,
+        "targetThreshold": 0.7,
+        "materialId": "wall-wood",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards",
+        "palette": [
+          "#58382E",
+          "#4F312A",
+          "#603E32",
+          "#6A4736",
+          "#452924"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_albedo.png",
+            "url": "wall-wood_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_roughness.png",
+            "url": "wall-wood_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_height.png",
+            "url": "wall-wood_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_normal.png",
+            "url": "wall-wood_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_ao.png",
+            "url": "wall-wood_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 30,
+          "sourceHeight": 45,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 30,
+            "height": 45
+          },
+          "mask": {
+            "backgroundColor": "#4D2F29",
+            "backgroundNoise": 11.576,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.1131,
+            "heightP90Gradient": 0.08997,
+            "roughnessBase": 0.737,
+            "roughnessVariation": 0.159,
+            "normalStrength": 0.262,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#58382E",
+            "#4F312A",
+            "#603E32",
+            "#6A4736",
+            "#452924"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/02-boards.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.751,
+        "estimatedFidelity": 0.751,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_albedo.png",
+            "url": "wall-wood_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_roughness.png",
+            "url": "wall-wood_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_height.png",
+            "url": "wall-wood_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_normal.png",
+            "url": "wall-wood_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_ao.png",
+            "url": "wall-wood_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 30,
+          "sourceHeight": 45,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 30,
+            "height": 45
+          },
+          "mask": {
+            "backgroundColor": "#4D2F29",
+            "backgroundNoise": 11.576,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.1131,
+            "heightP90Gradient": 0.08997,
+            "roughnessBase": 0.737,
+            "roughnessVariation": 0.159,
+            "normalStrength": 0.262,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#58382E",
+            "#4F312A",
+            "#603E32",
+            "#6A4736",
+            "#452924"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_albedo.png",
+          "url": "wall-wood_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_roughness.png",
+          "url": "wall-wood_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_height.png",
+          "url": "wall-wood_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_normal.png",
+          "url": "wall-wood_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-02-boards/wall-wood_ao.png",
+          "url": "wall-wood_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "leanto-body",
+      "regionId": "dark-boards",
+      "materialSpecId": "wall-dark",
+      "hypothesis": {
+        "componentId": "leanto-body",
+        "regionId": "dark-boards",
+        "materialId": null,
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "aliases": [],
+        "confidence": 0.828,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "wood.unfinished",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.828,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+            "bbox": {
+              "x": 70,
+              "y": 262,
+              "width": 35,
+              "height": 30
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0069
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.828,
+            "estimatedFidelity": 0.828,
+            "targetThreshold": 0.7,
+            "materialId": "wall-dark",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards",
+            "palette": [
+              "#423432",
+              "#3E2F2E",
+              "#4A3834",
+              "#2C1F22",
+              "#C9986D"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_albedo.png",
+                "url": "wall-dark_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_roughness.png",
+                "url": "wall-dark_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_height.png",
+                "url": "wall-dark_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_normal.png",
+                "url": "wall-dark_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_ao.png",
+                "url": "wall-dark_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 35,
+              "sourceHeight": 30,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 35,
+                "height": 30
+              },
+              "mask": {
+                "backgroundColor": "#443332",
+                "backgroundNoise": 62.458,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 0.9971
+              },
+              "mapStats": {
+                "valueRange": 0.4761,
+                "heightP90Gradient": 0.02208,
+                "roughnessBase": 0.688,
+                "roughnessVariation": 0.05,
+                "normalStrength": 0.182,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#423432",
+                "#3E2F2E",
+                "#4A3834",
+                "#2C1F22",
+                "#C9986D"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#82624B",
+              "#443330",
+              "#403130",
+              "#3E2F2F",
+              "#3B2E2E"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "vertical",
+            "stats": {
+              "meanLum": 60.7,
+              "meanSaturation": 0.274,
+              "gradientStrength": 0.217,
+              "mottle": 0.011,
+              "streakRatio": 1.81,
+              "hueSpread": 0.024,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "wood.unfinished",
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.72,
+          "anisotropy": 0.12
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap",
+          "normalMap"
+        ],
+        "optionalMaps": [
+          "aoMap",
+          "anisotropyMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "three.texture",
+          "adobe.pbr-guide-1",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "directional grain",
+          "pores and growth rings",
+          "roughness follows grain and wear"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "strong image-space gradient; verify it is material pattern, not lighting",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+        "bbox": {
+          "x": 70,
+          "y": 262,
+          "width": 35,
+          "height": 30
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0069
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#82624B",
+          "#443330",
+          "#403130",
+          "#3E2F2F",
+          "#3B2E2E"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "vertical",
+        "stats": {
+          "meanLum": 60.7,
+          "meanSaturation": 0.274,
+          "gradientStrength": 0.217,
+          "mottle": 0.011,
+          "streakRatio": 1.81,
+          "hueSpread": 0.024,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.828,
+        "estimatedFidelity": 0.828,
+        "targetThreshold": 0.7,
+        "materialId": "wall-dark",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards",
+        "palette": [
+          "#423432",
+          "#3E2F2E",
+          "#4A3834",
+          "#2C1F22",
+          "#C9986D"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_albedo.png",
+            "url": "wall-dark_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_roughness.png",
+            "url": "wall-dark_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_height.png",
+            "url": "wall-dark_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_normal.png",
+            "url": "wall-dark_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_ao.png",
+            "url": "wall-dark_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 35,
+          "sourceHeight": 30,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 35,
+            "height": 30
+          },
+          "mask": {
+            "backgroundColor": "#443332",
+            "backgroundNoise": 62.458,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9971
+          },
+          "mapStats": {
+            "valueRange": 0.4761,
+            "heightP90Gradient": 0.02208,
+            "roughnessBase": 0.688,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.182,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#423432",
+            "#3E2F2E",
+            "#4A3834",
+            "#2C1F22",
+            "#C9986D"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/03-dark-boards.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.828,
+        "estimatedFidelity": 0.828,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_albedo.png",
+            "url": "wall-dark_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_roughness.png",
+            "url": "wall-dark_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_height.png",
+            "url": "wall-dark_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_normal.png",
+            "url": "wall-dark_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_ao.png",
+            "url": "wall-dark_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 35,
+          "sourceHeight": 30,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 35,
+            "height": 30
+          },
+          "mask": {
+            "backgroundColor": "#443332",
+            "backgroundNoise": 62.458,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9971
+          },
+          "mapStats": {
+            "valueRange": 0.4761,
+            "heightP90Gradient": 0.02208,
+            "roughnessBase": 0.688,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.182,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#423432",
+            "#3E2F2E",
+            "#4A3834",
+            "#2C1F22",
+            "#C9986D"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_albedo.png",
+          "url": "wall-dark_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_roughness.png",
+          "url": "wall-dark_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_height.png",
+          "url": "wall-dark_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_normal.png",
+          "url": "wall-dark_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-03-dark-boards/wall-dark_ao.png",
+          "url": "wall-dark_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "leanto-roof",
+      "regionId": "shingle",
+      "materialSpecId": "shingle",
+      "hypothesis": {
+        "componentId": "leanto-roof",
+        "regionId": "shingle",
+        "materialId": null,
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "aliases": [],
+        "confidence": 0.783,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "wood.unfinished",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.783,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+            "bbox": {
+              "x": 50,
+              "y": 187,
+              "width": 60,
+              "height": 45
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0178
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.783,
+            "estimatedFidelity": 0.783,
+            "targetThreshold": 0.7,
+            "materialId": "shingle",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle",
+            "palette": [
+              "#9F7250",
+              "#B07F58",
+              "#8A6044",
+              "#BF8D63",
+              "#623B22"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_albedo.png",
+                "url": "shingle_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_roughness.png",
+                "url": "shingle_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_height.png",
+                "url": "shingle_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_normal.png",
+                "url": "shingle_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_ao.png",
+                "url": "shingle_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 60,
+              "sourceHeight": 45,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 60,
+                "height": 45
+              },
+              "mask": {
+                "backgroundColor": "#A67954",
+                "backgroundNoise": 52.745,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 1.0
+              },
+              "mapStats": {
+                "valueRange": 0.2965,
+                "heightP90Gradient": 0.13394,
+                "roughnessBase": 0.734,
+                "roughnessVariation": 0.183,
+                "normalStrength": 0.313,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#9F7250",
+                "#B07F58",
+                "#8A6044",
+                "#BF8D63",
+                "#623B22"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#896145",
+              "#966A4A",
+              "#A17350",
+              "#AA7A55",
+              "#B7845A"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "vertical",
+            "stats": {
+              "meanLum": 124.6,
+              "meanSaturation": 0.507,
+              "gradientStrength": 0.148,
+              "mottle": 0.044,
+              "streakRatio": 1.67,
+              "hueSpread": 0.001,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "wood.unfinished",
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.72,
+          "anisotropy": 0.12
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap",
+          "normalMap"
+        ],
+        "optionalMaps": [
+          "aoMap",
+          "anisotropyMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "three.texture",
+          "adobe.pbr-guide-1",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "directional grain",
+          "pores and growth rings",
+          "roughness follows grain and wear"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "visible meso/micro variation",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+        "bbox": {
+          "x": 50,
+          "y": 187,
+          "width": 60,
+          "height": 45
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0178
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#896145",
+          "#966A4A",
+          "#A17350",
+          "#AA7A55",
+          "#B7845A"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "vertical",
+        "stats": {
+          "meanLum": 124.6,
+          "meanSaturation": 0.507,
+          "gradientStrength": 0.148,
+          "mottle": 0.044,
+          "streakRatio": 1.67,
+          "hueSpread": 0.001,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.783,
+        "estimatedFidelity": 0.783,
+        "targetThreshold": 0.7,
+        "materialId": "shingle",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle",
+        "palette": [
+          "#9F7250",
+          "#B07F58",
+          "#8A6044",
+          "#BF8D63",
+          "#623B22"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_albedo.png",
+            "url": "shingle_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_roughness.png",
+            "url": "shingle_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_height.png",
+            "url": "shingle_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_normal.png",
+            "url": "shingle_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_ao.png",
+            "url": "shingle_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 60,
+          "sourceHeight": 45,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 60,
+            "height": 45
+          },
+          "mask": {
+            "backgroundColor": "#A67954",
+            "backgroundNoise": 52.745,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2965,
+            "heightP90Gradient": 0.13394,
+            "roughnessBase": 0.734,
+            "roughnessVariation": 0.183,
+            "normalStrength": 0.313,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#9F7250",
+            "#B07F58",
+            "#8A6044",
+            "#BF8D63",
+            "#623B22"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/04-shingle.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.783,
+        "estimatedFidelity": 0.783,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_albedo.png",
+            "url": "shingle_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_roughness.png",
+            "url": "shingle_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_height.png",
+            "url": "shingle_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_normal.png",
+            "url": "shingle_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_ao.png",
+            "url": "shingle_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 60,
+          "sourceHeight": 45,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 60,
+            "height": 45
+          },
+          "mask": {
+            "backgroundColor": "#A67954",
+            "backgroundNoise": 52.745,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2965,
+            "heightP90Gradient": 0.13394,
+            "roughnessBase": 0.734,
+            "roughnessVariation": 0.183,
+            "normalStrength": 0.313,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#9F7250",
+            "#B07F58",
+            "#8A6044",
+            "#BF8D63",
+            "#623B22"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_albedo.png",
+          "url": "shingle_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_roughness.png",
+          "url": "shingle_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_height.png",
+          "url": "shingle_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_normal.png",
+          "url": "shingle_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-04-shingle/shingle_ao.png",
+          "url": "shingle_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "annex-roof",
+      "regionId": "pale",
+      "materialSpecId": "annex-roof",
+      "hypothesis": {
+        "componentId": "annex-roof",
+        "regionId": "pale",
+        "materialId": null,
+        "family": "plastic",
+        "subtype": "generic-polymer",
+        "finish": "matte",
+        "aliases": [],
+        "confidence": 0.757,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "plastic.matte",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.757,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+            "bbox": {
+              "x": 240,
+              "y": 190,
+              "width": 55,
+              "height": 30
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0109
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.757,
+            "estimatedFidelity": 0.757,
+            "targetThreshold": 0.7,
+            "materialId": "annex-roof",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale",
+            "palette": [
+              "#B4A384",
+              "#B09D7F",
+              "#B9A889",
+              "#6C3528",
+              "#A99274"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_albedo.png",
+                "url": "annex-roof_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_roughness.png",
+                "url": "annex-roof_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_height.png",
+                "url": "annex-roof_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_normal.png",
+                "url": "annex-roof_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_ao.png",
+                "url": "annex-roof_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 55,
+              "sourceHeight": 30,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 55,
+                "height": 30
+              },
+              "mask": {
+                "backgroundColor": "#B2A483",
+                "backgroundNoise": 33.272,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 1.0
+              },
+              "mapStats": {
+                "valueRange": 0.4537,
+                "heightP90Gradient": 0.0113,
+                "roughnessBase": 0.685,
+                "roughnessVariation": 0.05,
+                "normalStrength": 0.169,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#B4A384",
+                "#B09D7F",
+                "#B9A889",
+                "#6C3528",
+                "#A99274"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#876350",
+              "#9A7C62",
+              "#AF997B",
+              "#B5A486",
+              "#B6A688"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "horizontal",
+            "stats": {
+              "meanLum": 149.1,
+              "meanSaturation": 0.321,
+              "gradientStrength": 0.236,
+              "mottle": 0.006,
+              "streakRatio": 1.18,
+              "hueSpread": 0.023,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "plastic.matte",
+        "family": "plastic",
+        "subtype": "generic-polymer",
+        "finish": "matte",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.68,
+          "ior": 1.5
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap"
+        ],
+        "optionalMaps": [
+          "normalMap",
+          "aoMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "adobe.pbr-guide-1",
+          "google.filament-pbr",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "coloured diffuse body",
+          "broad neutral highlight",
+          "mold seams or fine stipple"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "strong image-space gradient; verify it is material pattern, not lighting",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+        "bbox": {
+          "x": 240,
+          "y": 190,
+          "width": 55,
+          "height": 30
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0109
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#876350",
+          "#9A7C62",
+          "#AF997B",
+          "#B5A486",
+          "#B6A688"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "horizontal",
+        "stats": {
+          "meanLum": 149.1,
+          "meanSaturation": 0.321,
+          "gradientStrength": 0.236,
+          "mottle": 0.006,
+          "streakRatio": 1.18,
+          "hueSpread": 0.023,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.757,
+        "estimatedFidelity": 0.757,
+        "targetThreshold": 0.7,
+        "materialId": "annex-roof",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale",
+        "palette": [
+          "#B4A384",
+          "#B09D7F",
+          "#B9A889",
+          "#6C3528",
+          "#A99274"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_albedo.png",
+            "url": "annex-roof_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_roughness.png",
+            "url": "annex-roof_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_height.png",
+            "url": "annex-roof_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_normal.png",
+            "url": "annex-roof_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_ao.png",
+            "url": "annex-roof_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 55,
+          "sourceHeight": 30,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 55,
+            "height": 30
+          },
+          "mask": {
+            "backgroundColor": "#B2A483",
+            "backgroundNoise": 33.272,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.4537,
+            "heightP90Gradient": 0.0113,
+            "roughnessBase": 0.685,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.169,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#B4A384",
+            "#B09D7F",
+            "#B9A889",
+            "#6C3528",
+            "#A99274"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/05-pale.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.757,
+        "estimatedFidelity": 0.757,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_albedo.png",
+            "url": "annex-roof_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_roughness.png",
+            "url": "annex-roof_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_height.png",
+            "url": "annex-roof_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_normal.png",
+            "url": "annex-roof_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_ao.png",
+            "url": "annex-roof_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 55,
+          "sourceHeight": 30,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 55,
+            "height": 30
+          },
+          "mask": {
+            "backgroundColor": "#B2A483",
+            "backgroundNoise": 33.272,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.4537,
+            "heightP90Gradient": 0.0113,
+            "roughnessBase": 0.685,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.169,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#B4A384",
+            "#B09D7F",
+            "#B9A889",
+            "#6C3528",
+            "#A99274"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_albedo.png",
+          "url": "annex-roof_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_roughness.png",
+          "url": "annex-roof_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_height.png",
+          "url": "annex-roof_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_normal.png",
+          "url": "annex-roof_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-05-pale/annex-roof_ao.png",
+          "url": "annex-roof_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "annex-fascia",
+      "regionId": "fascia",
+      "materialSpecId": "fascia",
+      "hypothesis": {
+        "componentId": "annex-fascia",
+        "regionId": "fascia",
+        "materialId": null,
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "aliases": [],
+        "confidence": 0.829,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "wood.unfinished",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.829,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+            "bbox": {
+              "x": 300,
+              "y": 236,
+              "width": 40,
+              "height": 10
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0026
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.829,
+            "estimatedFidelity": 0.829,
+            "targetThreshold": 0.7,
+            "materialId": "fascia",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia",
+            "palette": [
+              "#F9DAAE",
+              "#6A3426",
+              "#A45F40",
+              "#EA9D5D",
+              "#B89A7C"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_albedo.png",
+                "url": "fascia_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_roughness.png",
+                "url": "fascia_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_height.png",
+                "url": "fascia_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_normal.png",
+                "url": "fascia_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_ao.png",
+                "url": "fascia_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 40,
+              "sourceHeight": 10,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 40,
+                "height": 10
+              },
+              "mask": {
+                "backgroundColor": "#BE693C",
+                "backgroundNoise": 111.79,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 0.9375
+              },
+              "mapStats": {
+                "valueRange": 0.6824,
+                "heightP90Gradient": 0.03819,
+                "roughnessBase": 0.698,
+                "roughnessVariation": 0.065,
+                "normalStrength": 0.201,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#F9DAAE",
+                "#6A3426",
+                "#A45F40",
+                "#EA9D5D",
+                "#B89A7C"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#6E382A",
+              "#955D46",
+              "#B1886A",
+              "#F4CB99",
+              "#E4985B"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "horizontal",
+            "stats": {
+              "meanLum": 152.3,
+              "meanSaturation": 0.481,
+              "gradientStrength": 0.606,
+              "mottle": 0.026,
+              "streakRatio": 3.35,
+              "hueSpread": 0.013,
+              "specularFraction": 0.075
+            }
+          }
+        },
+        "profileId": "wood.unfinished",
+        "family": "wood",
+        "subtype": "generic",
+        "finish": "unfinished",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.72,
+          "anisotropy": 0.12
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap",
+          "normalMap"
+        ],
+        "optionalMaps": [
+          "aoMap",
+          "anisotropyMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "three.texture",
+          "adobe.pbr-guide-1",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "directional grain",
+          "pores and growth rings",
+          "roughness follows grain and wear"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "directional surface frequency",
+        "strong image-space gradient; verify it is material pattern, not lighting",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+        "bbox": {
+          "x": 300,
+          "y": 236,
+          "width": 40,
+          "height": 10
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0026
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#6E382A",
+          "#955D46",
+          "#B1886A",
+          "#F4CB99",
+          "#E4985B"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "horizontal",
+        "stats": {
+          "meanLum": 152.3,
+          "meanSaturation": 0.481,
+          "gradientStrength": 0.606,
+          "mottle": 0.026,
+          "streakRatio": 3.35,
+          "hueSpread": 0.013,
+          "specularFraction": 0.075
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.829,
+        "estimatedFidelity": 0.829,
+        "targetThreshold": 0.7,
+        "materialId": "fascia",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia",
+        "palette": [
+          "#F9DAAE",
+          "#6A3426",
+          "#A45F40",
+          "#EA9D5D",
+          "#B89A7C"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_albedo.png",
+            "url": "fascia_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_roughness.png",
+            "url": "fascia_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_height.png",
+            "url": "fascia_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_normal.png",
+            "url": "fascia_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_ao.png",
+            "url": "fascia_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 40,
+          "sourceHeight": 10,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 40,
+            "height": 10
+          },
+          "mask": {
+            "backgroundColor": "#BE693C",
+            "backgroundNoise": 111.79,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9375
+          },
+          "mapStats": {
+            "valueRange": 0.6824,
+            "heightP90Gradient": 0.03819,
+            "roughnessBase": 0.698,
+            "roughnessVariation": 0.065,
+            "normalStrength": 0.201,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#F9DAAE",
+            "#6A3426",
+            "#A45F40",
+            "#EA9D5D",
+            "#B89A7C"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/06-fascia.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.829,
+        "estimatedFidelity": 0.829,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_albedo.png",
+            "url": "fascia_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_roughness.png",
+            "url": "fascia_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_height.png",
+            "url": "fascia_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_normal.png",
+            "url": "fascia_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_ao.png",
+            "url": "fascia_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 40,
+          "sourceHeight": 10,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 40,
+            "height": 10
+          },
+          "mask": {
+            "backgroundColor": "#BE693C",
+            "backgroundNoise": 111.79,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9375
+          },
+          "mapStats": {
+            "valueRange": 0.6824,
+            "heightP90Gradient": 0.03819,
+            "roughnessBase": 0.698,
+            "roughnessVariation": 0.065,
+            "normalStrength": 0.201,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#F9DAAE",
+            "#6A3426",
+            "#A45F40",
+            "#EA9D5D",
+            "#B89A7C"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_albedo.png",
+          "url": "fascia_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_roughness.png",
+          "url": "fascia_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_height.png",
+          "url": "fascia_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_normal.png",
+          "url": "fascia_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-06-fascia/fascia_ao.png",
+          "url": "fascia_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "componentId": "gable-window",
+      "regionId": "window",
+      "materialSpecId": "window-dark",
+      "hypothesis": {
+        "componentId": "gable-window",
+        "regionId": "window",
+        "materialId": null,
+        "family": "plastic",
+        "subtype": "generic-polymer",
+        "finish": "matte",
+        "aliases": [],
+        "confidence": 0.762,
+        "source": "vision"
+      },
+      "assignment": {
+        "materialId": "plastic.matte",
+        "status": "proceed",
+        "source": "vision",
+        "confidence": 0.762,
+        "method": "family-subtype-finish",
+        "alternatives": [],
+        "evidence": {
+          "crop": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+            "bbox": {
+              "x": 222,
+              "y": 138,
+              "width": 8,
+              "height": 28
+            },
+            "sourceWidth": 410,
+            "sourceHeight": 370,
+            "loaderWarnings": [],
+            "coverage": 0.0015
+          },
+          "pbr": {
+            "ok": true,
+            "verdict": "pass",
+            "confidence": 0.762,
+            "estimatedFidelity": 0.762,
+            "targetThreshold": 0.7,
+            "materialId": "window-dark",
+            "sourceImage": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+            "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window",
+            "palette": [
+              "#431F1C",
+              "#491B14",
+              "#411107",
+              "#783B26",
+              "#BB765B"
+            ],
+            "maps": {
+              "albedo": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_albedo.png",
+                "url": "window-dark_albedo.png",
+                "channel": "albedo",
+                "source": "reference-pixel-extraction"
+              },
+              "roughness": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_roughness.png",
+                "url": "window-dark_roughness.png",
+                "channel": "roughness",
+                "source": "reference-pixel-extraction"
+              },
+              "height": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_height.png",
+                "url": "window-dark_height.png",
+                "channel": "height",
+                "source": "reference-pixel-extraction"
+              },
+              "normal": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_normal.png",
+                "url": "window-dark_normal.png",
+                "channel": "normal",
+                "source": "reference-pixel-extraction"
+              },
+              "ao": {
+                "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_ao.png",
+                "url": "window-dark_ao.png",
+                "channel": "ao",
+                "source": "reference-pixel-extraction"
+              }
+            },
+            "diagnostics": {
+              "sourceWidth": 8,
+              "sourceHeight": 28,
+              "mapSize": 512,
+              "cropBBoxPixels": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 28
+              },
+              "mask": {
+                "backgroundColor": "#451F1A",
+                "backgroundNoise": 10.863,
+                "transparentPixelFraction": 0.0,
+                "foregroundCoverage": 1.0
+              },
+              "mapStats": {
+                "valueRange": 0.2121,
+                "heightP90Gradient": 0.08028,
+                "roughnessBase": 0.7,
+                "roughnessVariation": 0.105,
+                "normalStrength": 0.25,
+                "blurRadius": 10
+              },
+              "palette": [
+                "#431F1C",
+                "#491B14",
+                "#411107",
+                "#783B26",
+                "#BB765B"
+              ]
+            },
+            "warnings": [
+              "image is not clearly isolated from background; using most pixels as material evidence",
+              "object/background separation is weak",
+              "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+              "low value range weakens height/roughness inference"
+            ],
+            "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+          },
+          "texture": {
+            "finishClass": "painted-metal",
+            "recipe": {
+              "metalness": 0.0,
+              "roughness": 0.5,
+              "clearcoat": 1.0,
+              "clearcoatRoughness": 0.05,
+              "transmission": 0.0,
+              "ior": 1.5,
+              "envMapIntensity": 1.0,
+              "anisotropy": 0.0,
+              "procedural": "flat-clearcoat"
+            },
+            "palette": [
+              "#4C1D14",
+              "#4A190E",
+              "#401C19",
+              "#4A1D15",
+              "#451B15"
+            ],
+            "paletteHueRisk": [],
+            "gradientAxis": "vertical",
+            "stats": {
+              "meanLum": 45.4,
+              "meanSaturation": 0.653,
+              "gradientStrength": 0.165,
+              "mottle": 0.003,
+              "streakRatio": 0.17,
+              "hueSpread": 0.003,
+              "specularFraction": 0.0
+            }
+          }
+        },
+        "profileId": "plastic.matte",
+        "family": "plastic",
+        "subtype": "generic-polymer",
+        "finish": "matte",
+        "renderPrior": {
+          "metalness": 0.0,
+          "roughness": 0.68,
+          "ior": 1.5
+        },
+        "requiredMaps": [
+          "map",
+          "roughnessMap"
+        ],
+        "optionalMaps": [
+          "normalMap",
+          "aoMap"
+        ],
+        "validationViews": [
+          "albedo-unlit",
+          "neutral-studio",
+          "grazing"
+        ],
+        "sourceRefs": [
+          "three.mesh-standard",
+          "adobe.pbr-guide-1",
+          "google.filament-pbr",
+          "mit.material-recognition"
+        ],
+        "visualCues": [
+          "coloured diffuse body",
+          "broad neutral highlight",
+          "mold seams or fine stipple"
+        ]
+      },
+      "observations": [
+        "chromatic base-colour response",
+        "directional surface frequency",
+        "single-image PBR inference requires controlled render validation"
+      ],
+      "crop": {
+        "path": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+        "bbox": {
+          "x": 222,
+          "y": 138,
+          "width": 8,
+          "height": 28
+        },
+        "sourceWidth": 410,
+        "sourceHeight": 370,
+        "loaderWarnings": [],
+        "coverage": 0.0015
+      },
+      "textureAnalysis": {
+        "finishClass": "painted-metal",
+        "recipe": {
+          "metalness": 0.0,
+          "roughness": 0.5,
+          "clearcoat": 1.0,
+          "clearcoatRoughness": 0.05,
+          "transmission": 0.0,
+          "ior": 1.5,
+          "envMapIntensity": 1.0,
+          "anisotropy": 0.0,
+          "procedural": "flat-clearcoat"
+        },
+        "palette": [
+          "#4C1D14",
+          "#4A190E",
+          "#401C19",
+          "#4A1D15",
+          "#451B15"
+        ],
+        "paletteHueRisk": [],
+        "gradientAxis": "vertical",
+        "stats": {
+          "meanLum": 45.4,
+          "meanSaturation": 0.653,
+          "gradientStrength": 0.165,
+          "mottle": 0.003,
+          "streakRatio": 0.17,
+          "hueSpread": 0.003,
+          "specularFraction": 0.0
+        }
+      },
+      "pbrReport": {
+        "ok": true,
+        "verdict": "pass",
+        "confidence": 0.762,
+        "estimatedFidelity": 0.762,
+        "targetThreshold": 0.7,
+        "materialId": "window-dark",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+        "outDir": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window",
+        "palette": [
+          "#431F1C",
+          "#491B14",
+          "#411107",
+          "#783B26",
+          "#BB765B"
+        ],
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_albedo.png",
+            "url": "window-dark_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_roughness.png",
+            "url": "window-dark_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_height.png",
+            "url": "window-dark_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_normal.png",
+            "url": "window-dark_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_ao.png",
+            "url": "window-dark_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 8,
+          "sourceHeight": 28,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 28
+          },
+          "mask": {
+            "backgroundColor": "#451F1A",
+            "backgroundNoise": 10.863,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2121,
+            "heightP90Gradient": 0.08028,
+            "roughnessBase": 0.7,
+            "roughnessVariation": 0.105,
+            "normalStrength": 0.25,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#431F1C",
+            "#491B14",
+            "#411107",
+            "#783B26",
+            "#BB765B"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ],
+        "limitation": "single-image PBR extraction is an estimate; 70%+ extraction confidence still needs render screenshot review"
+      },
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "sky-island-img2/objects/cottage/material-evidence/07-window.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.762,
+        "estimatedFidelity": 0.762,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_albedo.png",
+            "url": "window-dark_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_roughness.png",
+            "url": "window-dark_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_height.png",
+            "url": "window-dark_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_normal.png",
+            "url": "window-dark_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_ao.png",
+            "url": "window-dark_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 8,
+          "sourceHeight": 28,
+          "mapSize": 512,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 28
+          },
+          "mask": {
+            "backgroundColor": "#451F1A",
+            "backgroundNoise": 10.863,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2121,
+            "heightP90Gradient": 0.08028,
+            "roughnessBase": 0.7,
+            "roughnessVariation": 0.105,
+            "normalStrength": 0.25,
+            "blurRadius": 10
+          },
+          "palette": [
+            "#431F1C",
+            "#491B14",
+            "#411107",
+            "#783B26",
+            "#BB765B"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ]
+      },
+      "maps": {
+        "albedo": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_albedo.png",
+          "url": "window-dark_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_roughness.png",
+          "url": "window-dark_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_height.png",
+          "url": "window-dark_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_normal.png",
+          "url": "window-dark_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "sky-island-img2/objects/cottage/material-evidence/pbr-07-window/window-dark_ao.png",
+          "url": "window-dark_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    }
+  ],
+  "status": "proceed",
+  "limitations": [
+    "PBR extraction is reference-derived inference, not inverse rendering.",
+    "A crop must be checked against the component visible footprint before accepting material scores."
+  ],
+  "artifact": "sky-island-img2/objects/cottage/material-analysis.json"
+}

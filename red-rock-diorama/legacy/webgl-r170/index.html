@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Rock River — procedural diorama</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #ede3d1; font-family: ui-sans-serif, system-ui, sans-serif; }
+    canvas { display: block; }
+    #status, #hint { position: fixed; left: 50%; transform: translateX(-50%); color: #7a5a3c; font-size: 13px; letter-spacing: .04em; }
+    #status { top: 50%; }
+    #hint { bottom: 14px; opacity: .7; pointer-events: none; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="status">carving the canyon…</div>
+  <div id="hint">drag to orbit · scroll to zoom · right-drag to pan</div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

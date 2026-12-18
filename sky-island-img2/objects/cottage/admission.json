@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "reference",
+    "sourcePath": "sky-island-img2/objects/cottage/reference/cottage-isolated.png",
+    "width": 410,
+    "height": 370,
+    "foregroundCoverage": 0.531,
+    "largestComponentFraction": 1.0,
+    "pHash": 18217331903251936264,
+    "duplicateOfHash": null
+  }
+}
