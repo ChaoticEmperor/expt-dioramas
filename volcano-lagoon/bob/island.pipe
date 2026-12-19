@@ -1,0 +1,141 @@
+# Volcano lagoon diorama: every solid in the scene, built with Bob (github.com/bndrwe/bob).
+#   bob eval --scene --out ../models/island.glb island.pipe
+# Z up, metres. The viewer stands at -Y. Part names are read by js/main.js (water, falls and lava get animated shaders).
+flat()
+
+# ---------- helpers ----------
+def h(i, s) = abs(sin(i * 127.1 + s * 311.7) * 43758.5453) % 1
+def ring(cx, cy, rx, ry, n, s, k, j=0.3) = [(cx + rx * k * (1 - j / 2 + j * h(i, s)) * cos(2 * pi * i / n), cy + ry * k * (1 - j / 2 + j * h(i, s)) * sin(2 * pi * i / n)) for i in range(n)]
+# a mesa: tapered faceted rock with an overhanging cap
+def rock(cx, cy, rx, ry, z0, z1, s, n=14) = loft([(z0, ring(cx, cy, rx, ry, n, s, 1.12)), (z0 + (z1 - z0) * 0.45, ring(cx, cy, rx, ry, n, s + 0.37, 1.0)), (z1, ring(cx, cy, rx, ry, n, s, 0.96))])
+def cap(cx, cy, rx, ry, z1, s, n=14) = loft([(z1 - 0.12, ring(cx, cy, rx, ry, n, s, 0.99)), (z1 + 0.18, ring(cx, cy, rx, ry, n, s, 1.03)), (z1 + 0.42, ring(cx, cy, rx, ry, n, s, 0.93))])
+
+# ---------- palette ----------
+ROCK = (0.42, 0.25, 0.17)
+ROCK2 = (0.52, 0.32, 0.21)
+SAND = (0.80, 0.60, 0.34)
+GRASS = (0.30, 0.56, 0.10)
+GRASS2 = (0.16, 0.40, 0.10)
+STONE = (0.72, 0.60, 0.44)
+
+# ---------- beach shoal and the bank that holds the lagoon ----------
+_lag = ring(0.5, -4.6, 6.4, 4.3, 22, 4.2, 1.0, 0.16)
+shoal = loft([(-1.2, ring(1, -3.0, 20.5, 14.5, 30, 1.3, 1.08, 0.2)), (0.1, ring(1, -3.0, 20.5, 14.5, 30, 1.3, 1.0, 0.2)), (0.35, ring(1, -3.0, 20.5, 14.5, 30, 1.3, 0.96, 0.2))])
+  | mat("sand", color=SAND, roughness=0.95)
+bank = extrude2d(ring(0, -2.5, 15.5, 11.5, 30, 2.1, 1.0, 0.18), 0.2, 1.5, holes=[_lag])
+  | cut(box(2.6, 6, 3, at=(-5.2, -11.2, 1.6)))
+  | mat("rock", color=ROCK, roughness=0.9)
+bank_top = extrude2d(ring(0, -2.5, 15.5, 11.5, 30, 2.1, 0.985, 0.18), 1.5, 1.62, holes=[ring(0.5, -4.6, 6.4, 4.3, 22, 4.2, 1.04, 0.16)])
+  | cut(box(2.9, 6, 3, at=(-5.2, -11.2, 1.6)))
+  | mat("sand", color=SAND, roughness=0.95)
+lagoon_floor = extrude2d(ring(0.5, -4.6, 6.4, 4.3, 22, 4.2, 1.02, 0.16), 0.3, 0.42) | mat("lagoon_floor", color=(0.16, 0.52, 0.56), roughness=0.9)
+lagoon_water = extrude2d(ring(0.5, -4.6, 6.4, 4.3, 22, 4.2, 1.01, 0.16), 1.22, 1.30) | add(box(2.4, 4.4, 0.08, at=(-5.2, -9.3, 1.26))) | mat("water", color=(0.10, 0.62, 0.72), roughness=0.08, transmission=0.4)
+
+# ---------- cliffs ----------
+# (cx, cy, rx, ry, top, seed)
+_M = [(-9.8, -1.0, 4.0, 5.2, 5.6, 11), (-9.4, -7.2, 3.6, 3.0, 3.3, 12), (8.8, -1.6, 4.2, 4.8, 5.0, 13), (9.6, -7.4, 3.0, 2.6, 3.0, 14), (7.6, 4.8, 4.8, 4.2, 8.6, 15), (-4.5, 6.5, 8.5, 5.0, 4.4, 16), (2.6, 7.0, 4.0, 3.0, 6.2, 17)]
+_caves = box(2.2, 6, 1.6, at=(0, 0, 0.8)) | add(cyl(1.1, 6, axis=y, segs=14, at=(0, 0, 1.6)))
+back = rock(0.2, 2.6, 6.6, 3.6, 1.4, 5.2, 18, 16)
+  | cut(_caves, at=[(-4.0, -0.6, 1.3), (1.1, -0.6, 1.3)])
+  | mat("rock", color=ROCK, roughness=0.9)
+cliffs = [rock(m[0], m[1], m[2], m[3], 1.4, m[4], m[5]) for m in _M]
+  | mat("rock2", color=ROCK2, roughness=0.9)
+left_cave = rock(-7.2, -2.6, 2.9, 2.7, 1.4, 4.7, 20) | cut(_caves | scale(0.9), at=(-6.5, -5.0, 1.3)) | mat("rock", color=ROCK, roughness=0.9)
+side_cave = rock(8.4, -3.2, 3.2, 3.0, 1.4, 4.2, 19) | cut(_caves | scale(0.8), at=(6.3, -5.0, 1.3)) | mat("rock", color=ROCK, roughness=0.9)
+grass = [cap(m[0], m[1], m[2], m[3], m[4], m[5]) for m in _M] + [cap(0.2, 2.6, 6.6, 3.6, 5.2, 18, 16), cap(8.4, -3.2, 3.2, 3.0, 4.2, 19), cap(-7.2, -2.6, 2.9, 2.7, 4.7, 20)]
+  | mat("grass", color=GRASS, roughness=0.95)
+# low grass on the bank
+lawn = [cap(1.5, -11.4, 5.2, 1.7, 1.55, 21), cap(-11.5, -4.5, 2.2, 3.2, 1.55, 22), cap(12.4, -2.5, 1.8, 3.0, 1.55, 23), cap(-8.5, -10.6, 2.0, 1.4, 1.55, 24)]
+  | mat("grass2", color=(0.36, 0.62, 0.12), roughness=0.95)
+cave_dark = box(2.0, 0.3, 2.4, at=[(-4.0, 2.0, 2.5), (1.1, 2.0, 2.5), (6.3, -2.6, 2.3), (-6.5, -2.9, 2.4)]) | mat("dark", color=(0.03, 0.02, 0.02), roughness=1)
+
+# ---------- volcano ----------
+VX = -3.6
+VY = 9.0
+def vr(z) = 1.5 + 6.6 * ((15.5 - z) / 11.5) ** 1.35
+volcano = loft([(zz, ring(VX, VY, vr(zz), vr(zz), 18, 31 + (0.4 if k % 2 else 0), 1.0, 0.22)) for k in range(7) for zz in [4.0 + k * 11.5 / 6]])
+  | cut(cone(0.5, 1.5, 1.6, segs=12, at=(VX, VY, 14.9)))
+  | mat("volcano", color=(0.17, 0.14, 0.16), roughness=0.85)
+lava_pool = cyl(1.25, 0.3, segs=12, at=(VX, VY, 14.75)) | mat("lava", color=(1.0, 0.32, 0.04), emissive=(1.0, 0.25, 0.02), emission=4)
+def flow(a0, da, zend, w) = tube([(VX + (vr(zz) * 0.99) * cos(radians(a0 + da * sin((15.4 - zz) * 0.9))), VY + (vr(zz) * 0.99) * sin(radians(a0 + da * sin((15.4 - zz) * 0.9))), zz) for i in range(12) for zz in [15.4 - (15.4 - zend) * i / 11]], r=[w * (0.6 + 0.4 * i / 11) for i in range(12)], segs=6)
+lava = [flow(-95, 14, 5.2, 0.32), flow(-140, -12, 7.5, 0.26), flow(-55, 10, 8.0, 0.27), flow(-115, 6, 10.5, 0.18), flow(-20, 12, 9.0, 0.22), flow(-170, -8, 9.5, 0.22), flow(-75, -16, 9.5, 0.16), flow(-128, 18, 11.5, 0.15), flow(60, 10, 8.0, 0.32), flow(120, -10, 9.0, 0.3), flow(25, 8, 11.0, 0.24)]
+  | mat("lava", color=(1.0, 0.32, 0.04), emissive=(1.0, 0.25, 0.02), emission=4)
+
+# ---------- ruined tower ----------
+TX = 8.2
+TY = 5.2
+TZ = 8.9
+tower = pipe(1.55, 1.1, 5.6, segs=10, at=(TX, TY, TZ + 2.8))
+  | add(pipe(1.9, 1.1, 0.9, segs=10, at=(TX, TY, TZ + 5.9)))
+  | add(box(0.75, 0.5, 0.8, at=[(TX + 1.62 * cos(radians(a)), TY + 1.62 * sin(radians(a)), TZ + 6.7) for a in [0, 36, 108, 144, 216, 252, 324]]))
+  | cut(_caves | scale(0.42, 1, 0.75), at=(TX, TY - 1.4, TZ - 0.1))
+  | cut(_caves | scale(0.2, 1, 0.4), at=(TX, TY - 1.4, TZ + 3.4))
+  | add(cyl(1.9, 0.35, segs=10, at=(TX, TY, TZ + 0.1)))
+  | mat("stone", color=STONE, roughness=0.9)
+tower_floor = cyl(1.15, 0.3, segs=10, at=(TX, TY, TZ + 5.5)) | mat("stone", color=STONE, roughness=0.9)
+tower_dark = cyl(1.12, 4.6, segs=10, at=(TX, TY, TZ + 2.6)) | mat("dark", color=(0.03, 0.02, 0.02), roughness=1)
+
+# ---------- stairs ----------
+def stairs(x0, y0, z0, x1, y1, z1, n, w) = [box(w, sqrt((x1 - x0) ** 2 + (y1 - y0) ** 2) / n * 1.15, 1.6, rot=(0, 0, degrees(atan2(y1 - y0, x1 - x0)) - 90), at=(lerp(x0, x1, (i + 0.5) / n), lerp(y0, y1, (i + 0.5) / n), lerp(z0, z1, (i + 1) / n) - 0.8)) for i in range(n)]
+steps = stairs(3.6, 0.6, 5.6, 6.0, 2.6, 9.0, 10, 1.5) + stairs(-11.6, -11.6, 0.35, -9.8, -8.6, 3.7, 9, 1.3) + stairs(12.6, -6.8, 1.6, 11.2, -5.0, 4.6, 8, 1.3) + stairs(5.4, -8.8, 1.6, 7.6, -8.2, 3.4, 5, 1.2)
+  | mat("stone", color=STONE, roughness=0.9)
+
+# ---------- rock spires and boulders ----------
+def spire(cx, cy, r, z0, z1, s) = loft([(z0, ring(cx, cy, r, r, 9, s, 1.15, 0.35)), (lerp(z0, z1, 0.5), ring(cx + 0.2, cy, r, r, 9, s + 0.5, 0.95, 0.35)), (lerp(z0, z1, 0.86), ring(cx - 0.1, cy, r, r, 9, s, 0.72, 0.3)), (z1, ring(cx, cy, r, r, 9, s + 0.2, 0.4, 0.3))])
+spires = [spire(16.2, -1.0, 2.6, -0.5, 8.5, 41), spire(-10.4, 2.4, 1.5, 5.8, 10.4, 42), spire(-17.0, -3.5, 1.5, -0.5, 4.2, 43), spire(17.5, -7.5, 1.2, 0, 2.2, 44), spire(13.2, 3.5, 1.3, 1.4, 5.0, 45)]
+  | mat("rock2", color=ROCK2, roughness=0.9)
+boulders = [icosphere(0.5 + 0.5 * h(i, 51), 1) | scale(1, 1, 0.7) | move(p[0], p[1], p[2]) for i in range(12) for p in [[(3.4, -8.4, 1.7), (14.5, -9.5, 0.4), (6.5, -13.5, 0.4), (-13.5, -9.5, 0.4), (-2.0, -13.6, 0.4), (10.5, -11.8, 0.5), (-15, 1.5, 0.3), (18.5, -3.5, 0.3), (-6.2, -6.6, 1.7), (-3.0, -0.9, 1.5), (5.5, -1.2, 1.5), (12.8, -9.2, 1.6)][i]]]
+  | mat("boulder", color=(0.55, 0.42, 0.34), roughness=0.9)
+
+# ---------- wooden pier ----------
+def pier(x0, y0, x1, y1, z, n) = [box(1.7, 0.42, 0.14, rot=(0, 0, degrees(atan2(y1 - y0, x1 - x0)) - 90), at=(lerp(x0, x1, i / (n - 1)), lerp(y0, y1, i / (n - 1)), z)) for i in range(n)]
+planks = pier(9.6, -11.6, 17.4, -14.6, 1.25, 17) | mat("wood", color=(0.62, 0.42, 0.24), roughness=0.85)
+posts = cyl(0.17, 2.6, segs=7, at=[(lerp(9.6, 17.4, i / 4) + s * 0.3, lerp(-11.6, -14.6, i / 4) + s * 0.8, 0.4) for i in range(5) for s in [-1, 1]])
+  | mat("wood2", color=(0.45, 0.29, 0.16), roughness=0.9)
+
+# ---------- golden idols ----------
+_tx = 0.6
+_ty = -5.2
+idol = (sphere(1.25, segs=14, rings=8) | scale(1, 1, 0.8) | move(_tx, _ty, 1.25))
+  | add(sphere(0.48, segs=10, rings=6, at=(_tx, _ty - 1.3, 1.65)))
+  | add(sphere(0.42, segs=8, rings=5, at=[(_tx + sx * 1.05, _ty + sy * 0.85, 1.3) for sx in [-1, 1] for sy in [-1, 1]]))
+  | add(cyl(0.3, 0.5, segs=8, at=(_tx, _ty, 2.35)))
+  | mat("gold", color=(0.95, 0.70, 0.18), metallic=0.9, roughness=0.35)
+idols = [sphere(0.42, segs=10, rings=6) | scale(1, 1, 0.75) | move(p[0], p[1], p[2]) for p in [(-3.6, -6.4, 1.3), (4.9, -6.9, 1.3), (-1.6, 4.0, 5.95), (-1.0, 4.3, 5.9)]]
+  | mat("gold", color=(0.95, 0.70, 0.18), metallic=0.9, roughness=0.35)
+
+# ---------- water falls (sheets; main.js animates them) ----------
+def fall(xc, w, y, ztop, zbot, out=1.0) = sheet([[(xc - w / 2 + w * j / 4, y - out * (k / 7) ** 0.6, ztop - (ztop - zbot) * (k / 7) ** 1.7) for j in range(5)] for k in range(8)], t=0.14)
+falls = [fall(-1.7, 1.5, -0.9, 5.66, 1.25), fall(3.9, 1.3, -1.6, 4.68, 1.25, 0.8), fall(-5.2, 2.2, -11.2, 1.27, 0.0, 0.7)]
+  | mat("fall", color=(0.55, 0.88, 0.92), roughness=0.2)
+streams = [box(1.5, 4.2, 0.1, at=(-1.7, 1.2, 5.62)), box(1.3, 2.6, 0.1, at=(3.9, -0.3, 4.64))]
+  | mat("water", color=(0.10, 0.62, 0.72), roughness=0.08, transmission=0.4)
+
+# ---------- trees and bushes ----------
+# (x, y, ground z, size)
+_T = [(-10.5, 0.5, 6.0, 1.0), (-8.0, -2.6, 6.0, 0.9), (-6.6, 0.8, 6.0, 0.8), (-11.2, -2.6, 6.0, 0.75), (-10.2, -7.0, 3.7, 0.8), (-8.4, -8.2, 3.7, 0.65), (9.6, -0.4, 5.4, 0.9), (7.4, -2.6, 5.4, 0.8), (10.8, -3.0, 5.4, 0.7), (9.9, -7.6, 3.4, 0.8), (5.4, 6.6, 9.0, 0.85), (10.4, 3.4, 9.0, 0.8), (10.8, 6.6, 9.0, 0.7), (-9.5, 6.4, 4.8, 0.9), (-7.4, 3.6, 4.8, 0.75), (-10.6, 8.4, 4.8, 0.7), (3.0, 7.2, 6.6, 0.8), (1.6, 3.6, 5.6, 0.7), (4.6, 3.2, 5.6, 0.6), (-0.6, -11.6, 1.95, 0.85), (1.6, -11.0, 1.95, 0.7), (3.8, -11.8, 1.95, 0.75), (-11.6, -4.6, 1.95, 0.7), (12.4, -2.4, 1.95, 0.7), (-8.6, -10.6, 1.95, 0.6), (-13.5, -6.5, 0.35, 0.7), (13.6, 0.6, 1.6, 0.7), (-3.2, 2.0, 5.6, 0.6)]
+trunks = [cone(0.16 * t[3], 0.1 * t[3], 1.5 * t[3], segs=6, at=(t[0], t[1], t[2] + 0.7 * t[3])) for t in _T] | mat("trunk", color=(0.40, 0.26, 0.15), roughness=0.9)
+leaves = [icosphere(0.95 * t[3], 1) | scale(1, 1, 0.85) | move(t[0], t[1], t[2] + 1.9 * t[3]) for t in _T]
+  | mat("leaves", color=GRASS2, roughness=0.9)
+leaves_hi = [icosphere(0.62 * t[3], 1) | move(t[0] - 0.4 * t[3], t[1] - 0.35 * t[3], t[2] + 2.45 * t[3]) for t in _T]
+  | mat("leaves_hi", color=(0.34, 0.58, 0.12), roughness=0.9)
+bushes = [icosphere(0.35 + 0.25 * h(i, 61), 1) | scale(1, 1, 0.7) | move(_T[i][0] + 1.4 * (h(i, 62) - 0.5) * 2, _T[i][1] - 0.9 - 0.6 * h(i, 63), _T[i][2] + 0.15) for i in range(len(_T))]
+  | mat("bush", color=(0.22, 0.48, 0.10), roughness=0.9)
+
+
+# ---------- backdrop: far islands, clouds, smoke ----------
+_F = [(-30, 24, 9, 5, 4.5, 71), (-40, 6, 6, 4, 3.0, 72), (31, 27, 10, 6, 7.0, 73), (40, 8, 5, 4, 3.5, 74), (-33, -14, 4, 3, 2.2, 75), (6, 36, 12, 5, 5.0, 76)]
+far_rock = [rock(m[0], m[1], m[2], m[3], -0.5, m[4], m[5]) for m in _F] | mat("rock2", color=ROCK2, roughness=0.9)
+far_grass = [cap(m[0], m[1], m[2], m[3], m[4], m[5]) for m in _F] | mat("grass", color=GRASS, roughness=0.95)
+far_sand = [loft([(-0.6, ring(m[0], m[1] - 0.5, m[2], m[3], 14, m[5], 1.5)), (0.3, ring(m[0], m[1] - 0.5, m[2], m[3], 14, m[5], 1.35))]) for m in _F] | mat("sand", color=SAND, roughness=0.95)
+def puffs(cx, cy, cz, n, r, s, sx=1.6) = [icosphere(r * (0.6 + 0.6 * h(i, s)), 2) | scale(1, 1, 0.7) | move(cx + sx * r * (i - (n - 1) / 2) * 0.8, cy + r * (h(i, s + 1) - 0.5), cz + r * 0.5 * h(i, s + 2)) for i in range(n)]
+clouds = puffs(-26, 30, 6, 5, 2.6, 81) + puffs(22, 34, 8, 5, 3.0, 82) + puffs(34, 10, 4, 4, 2.2, 83) + puffs(-36, 12, 4, 4, 2.0, 84) + puffs(-4, 44, 7, 6, 3.0, 85) + puffs(-30, -22, 3, 3, 1.8, 86) + puffs(30, -20, 3, 3, 1.8, 87)
+  | mat("cloud", color=(0.97, 0.95, 0.92), roughness=1)
+smoke = [icosphere(1.1 + 0.38 * i + 0.4 * h(i, 91), 2) | scale(1, 1, 0.8) | move(VX + 0.5 * i * i * 0.35 + (h(i, 92) - 0.5) * 1.5, VY + 0.6 * i, 16.2 + 1.35 * i) for i in range(6)]
+  | mat("smoke", color=(0.90, 0.80, 0.76), roughness=1)
+
+# ---------- preview render ----------
+world(top=(0.35, 0.6, 0.85), horizon=(0.75, 0.88, 0.95), bottom=(0.1, 0.45, 0.55), strength=1.0, sun=(-0.5, -0.45, 0.75), sun_strength=3)
+ground(color=(0.08, 0.5, 0.6), roughness=0.2)
+camera((0, -46, 34), (0, -1, 4), fov=36)
+render(size=(900, 900), spp=24)
